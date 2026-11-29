@@ -69,13 +69,42 @@ test('Netlify output contains only browser application assets', () => {
     const calcHtml = fs.readFileSync(path.join(root, 'dist', 'calculator', 'index.html'), 'utf8');
     const notFoundHtml = fs.readFileSync(path.join(root, 'dist', '404.html'), 'utf8');
     const blogPostHtml = fs.readFileSync(path.join(root, 'dist', 'blog', 'sebi-brsr-core-mandate-top-1000-companies', 'index.html'), 'utf8');
+    const ehvPostHtml = fs.readFileSync(path.join(root, 'dist', 'blog', 'ehv-transmission-losses-india-grid-esg-decarbonization', 'index.html'), 'utf8');
     const blogIndexHtml = fs.readFileSync(path.join(root, 'dist', 'blog', 'index.html'), 'utf8');
 
     assert.doesNotMatch(calcHtml, /carbonservices\.github\.io\/esg-calculator/);
     assert.match(calcHtml, /https:\/\/carbonesg\.online\/logo-lg\.png/);
     assert.match(notFoundHtml, /content="noindex, follow"/);
     assert.equal((blogPostHtml.match(/<h1[\s>]/g) || []).length, 1);
+    assert.equal((ehvPostHtml.match(/<h1[\s>]/g) || []).length, 1);
     assert.match(blogPostHtml, /property="og:type" content="article"/);
     assert.match(blogPostHtml, /property="article:published_time"/);
     assert.match(blogIndexHtml, /"@type":\s*"CollectionPage"/);
+    assert.match(ehvPostHtml, /href="https:\/\/nopr\.niscpr\.res\.in\/bitstream\/123456789\/30455\/1\/JSIR%2074\(2\)%20117-122\.pdf"/);
+});
+
+test('sitemap URLs resolve and portal server serves routes with accurate status codes', async () => {
+    const sitemapXml = fs.readFileSync(path.join(root, 'dist', 'sitemap.xml'), 'utf8');
+    const locs = [...sitemapXml.matchAll(/<loc>(https:\/\/carbonesg\.online([^<]*))<\/loc>/g)].map(m => m[2] || '/');
+    assert.ok(locs.length >= 6, 'Expected sitemap to contain portal and blog routes');
+
+    const { server } = require('../server.js');
+    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+    const base = `http://127.0.0.1:${server.address().port}`;
+    try {
+        for (const route of locs) {
+            const res = await fetch(base + route);
+            assert.equal(res.status, 200, `Expected HTTP 200 for sitemap route ${route}`);
+        }
+        for (const asset of ['/sitemap.xml', '/robots.txt', '/assets/brand-banner.png', '/logo.png', '/logo-lg.png']) {
+            const res = await fetch(base + asset);
+            assert.equal(res.status, 200, `Expected HTTP 200 for static asset ${asset}`);
+        }
+        const missingRes = await fetch(`${base}/this-route-does-not-exist`);
+        assert.equal(missingRes.status, 404);
+        const missingBody = await missingRes.text();
+        assert.match(missingBody, /Page Not Found/);
+    } finally {
+        await new Promise(resolve => server.close(resolve));
+    }
 });

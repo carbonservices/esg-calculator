@@ -1,31 +1,127 @@
-name: Tests
+name: CI Pipeline
 
 on:
   push:
+    branches:
+      - master
+      - main
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  test:
+  unit_and_build:
+    name: Build, Syntax Check & Unit Tests
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: tests/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            tests/package-lock.json
+
+      - name: Install root dependencies
+        run: npm ci
+
       - name: Install test dependencies
         working-directory: tests
         run: npm ci
-      - name: Install Chromium
+
+      - name: Run JS syntax checks
         working-directory: tests
-        run: npx playwright install --with-deps chromium
-      - name: Run unit tests
+        run: npm run check
+
+      - name: Build static portal & calculator bundle
+        run: npm run build
+
+      - name: Run unit, schema, SEO & server tests
         working-directory: tests
         run: npm test
-      - name: Run browser tests
+
+      - name: Upload built dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: portal-dist
+          path: dist
+          retention-days: 7
+
+  browser_e2e:
+    name: Browser E2E Tests (Calculator & Portal)
+    needs: unit_and_build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tests/package-lock.json
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Install test dependencies
         working-directory: tests
+        run: npm ci
+
+      - name: Download built dist artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: portal-dist
+          path: dist
+
+      - name: Resolve Playwright version for cache key
+        id: pw
+        working-directory: tests
+        run: echo "version=$(node -p "require('./package-lock.json').packages['node_modules/@playwright/test'].version")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright Chromium browser
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ steps.pw.outputs.version }}
+
+      - name: Install Chromium browser & system dependencies
+        working-directory: tests
+        run: |
+          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
+            npx playwright install --with-deps chromium
+          else
+            npx playwright install-deps chromium
+          fi
+
+      - name: Run Calculator E2E suite
         run: npm run test:e2e
+
+      - name: Run Portal & Scheduler E2E suite
+        run: npm run test:portal
+
+      - name: Upload Playwright artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-failure-artifacts
+          path: |
+            tests/playwright-report
+            tests/test-results
+          retention-days: 7
