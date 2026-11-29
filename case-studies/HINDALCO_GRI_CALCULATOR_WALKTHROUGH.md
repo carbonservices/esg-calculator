@@ -6,7 +6,7 @@ Use [`HINDALCO_2024-25_GRI_PROJECT.json`](HINDALCO_2024-25_GRI_PROJECT.json) as 
 
 The source annual-report PDF and the internal standards-review working paper are intentionally not bundled in this repository. Obtain the FY 2024-25 Integrated Annual Report from Hindalco's official reporting channel before reperforming or updating the assessment.
 
-The assessment is a desk review of public evidence. It is not an audit, assurance conclusion, GRI certification, or rating issued by GRI. Under the GRI Standards, the formal output is a Content Index and an applicable statement of use—not a numeric score.
+The assessment is a desk review of public evidence. It is not an audit, assurance conclusion, GRI certification, or rating issued by GRI. Under the GRI Standards, the formal output is a Content Index and an applicable statement of use, not a numeric score.
 
 ## Load the case into the calculator
 

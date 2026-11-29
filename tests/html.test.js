@@ -57,3 +57,9 @@ test('GRI workflow actions have dedicated analytics events', () => {
         'workspace_validation'
     ].forEach(action => assert.match(source, new RegExp(`['"]${action}['"]`)));
 });
+
+test('URL hash routing activates GRI framework and tab targets', () => {
+    assert.match(html, /function handleRouteHash\(\)/);
+    assert.match(html, /window\.addEventListener\('hashchange', handleRouteHash\)/);
+    assert.match(html, /switchFramework\(targetFramework\)/);
+});

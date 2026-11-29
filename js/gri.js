@@ -538,7 +538,7 @@
                 <div class="flex flex-wrap gap-2"><button type="button" onclick="runWorkspaceValidation()" class="border border-blue-600 bg-white text-blue-700 hover:bg-blue-50 dark:bg-slate-800 dark:text-blue-300 px-4 py-2 rounded-lg font-semibold"><i class="fa-solid fa-list-check mr-2"></i>Run Validation</button><button type="button" onclick="downloadGRIDashboardPDF()" class="bg-slate-700 hover:bg-slate-800 text-white px-4 py-2 rounded-lg font-semibold"><i class="fa-solid fa-file-pdf mr-2"></i>Export Dashboard PDF</button><button type="button" onclick="downloadGRIMarkdown()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-semibold"><i class="fa-solid fa-download mr-2"></i>Export Content Index</button><button type="button" onclick="downloadProjectJSON()" class="bg-slate-700 hover:bg-slate-800 text-white px-4 py-2 rounded-lg font-semibold"><i class="fa-solid fa-file-export mr-2"></i>Export JSON</button><label class="cursor-pointer bg-slate-200 hover:bg-slate-300 text-slate-800 dark:bg-slate-700 dark:text-white px-4 py-2 rounded-lg font-semibold"><i class="fa-solid fa-file-import mr-2"></i>Load JSON<input type="file" accept="application/json,.json" class="hidden" onchange="importProjectJSON(this.files[0]); this.value=''"></label></div>
             </div>
             <div id="gri-dashboard-export-area" class="rounded-xl">
-                <div data-pdf-only class="hidden mb-6"><h2 class="text-3xl font-extrabold text-slate-800">${escapeHtml(project.meta.name || project.name)} — GRI Reporting Dashboard</h2><p class="text-sm text-slate-500 mt-1">Reporting year ${escapeHtml(project.currentFY)} · Reporting period ${escapeHtml(reportingPeriod())}</p></div>
+                <div data-pdf-only class="hidden mb-6"><h2 class="text-3xl font-extrabold text-slate-800">${escapeHtml(project.meta.name || project.name)}: GRI Reporting Dashboard</h2><p class="text-sm text-slate-500 mt-1">Reporting year ${escapeHtml(project.currentFY)} · Reporting period ${escapeHtml(reportingPeriod())}</p></div>
                 ${currentProject().demo ? '<div class="mb-5 rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-200"><strong>Illustrative sample workspace.</strong> Values demonstrate the dashboard and formulas only. Create a new workspace for blank reporting records.</div>' : ''}
                 <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
                     <div class="bg-white dark:bg-slate-800 border dark:border-slate-700 rounded-xl p-5"><div class="text-xs uppercase text-slate-500">Internal readiness</div><div class="text-4xl font-bold text-blue-600 mt-2">${score.toFixed(1)}</div><div class="text-xs text-slate-500 mt-1">${result.useEvidenceRelevance ? 'Evidence-adjusted C × Q × E' : 'Base C × Q'}</div></div>
@@ -745,6 +745,14 @@
         project.framework = framework;
         saveAll();
         applyFrameworkUI();
+        if (typeof window !== 'undefined' && typeof history !== 'undefined' && history.replaceState) {
+            const currentHash = (window.location.hash || '').toLowerCase();
+            if (framework === 'gri' && currentHash !== '#gri' && !currentHash.startsWith('#gri-') && !currentHash.startsWith('#tab-gri-')) {
+                history.replaceState(null, '', '#gri');
+            } else if (framework === 'brsr' && (currentHash === '#gri' || currentHash.startsWith('#gri-') || currentHash.startsWith('#tab-gri-'))) {
+                history.replaceState(null, '', '#brsr');
+            }
+        }
         if (typeof trackEvent === 'function') trackEvent('framework_switched', { framework });
     }
 
@@ -756,7 +764,7 @@
         ['brsr','gri'].forEach(value => {
             const button = document.getElementById(`framework-${value}`);
             const active = value === framework;
-            button.className = `framework-button rounded px-3 py-2 text-xs font-bold ${active ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}`;
+            button.className = `framework-button rounded px-3 py-2 text-xs font-bold ${active ? 'bg-[#d9541e] text-white dark:bg-[#f97316] dark:text-[#09181e]' : 'bg-[#9caf88]/25 text-[#283124] dark:bg-slate-800 dark:text-slate-300'}`;
         });
         const activeTab = document.querySelector('.tab-content.active');
         const validTab = activeTab?.classList.contains('shared-tab') || (framework === 'gri' ? activeTab?.classList.contains('gri-tab') : activeTab && !activeTab.classList.contains('gri-tab'));
@@ -1192,5 +1200,5 @@
         applyFrameworkUI();
     }
 
-    Object.assign(root, { initGRI, renderGRI, renderGRITab, refreshGRISharedViews, switchFramework, updateGRIProfile, toggleEvidenceRelevance, updateGRIMetricCategory, updateGRIMetricOpenGroup, updateGRIMetric, updateGRIWeight, toggleGRIStandard, updateGRITopic, addGRICustomTopic, removeGRICustomTopic, updateGRIRecommendation, updateGRIDisclosure, updateGRIFilter, downloadGRIMarkdown, downloadGRIDashboardPDF, downloadProjectJSON, importProjectJSON, validateImportedProject, renderCalculationAlerts, clearValidationSummary, runWorkspaceValidation, openAnalyticsInfo, closeAnalyticsInfo });
+    Object.assign(root, { initGRI, renderGRI, renderGRITab, refreshGRISharedViews, switchFramework, applyFrameworkUI, updateGRIProfile, toggleEvidenceRelevance, updateGRIMetricCategory, updateGRIMetricOpenGroup, updateGRIMetric, updateGRIWeight, toggleGRIStandard, updateGRITopic, addGRICustomTopic, removeGRICustomTopic, updateGRIRecommendation, updateGRIDisclosure, updateGRIFilter, downloadGRIMarkdown, downloadGRIDashboardPDF, downloadProjectJSON, importProjectJSON, validateImportedProject, renderCalculationAlerts, clearValidationSummary, runWorkspaceValidation, openAnalyticsInfo, closeAnalyticsInfo });
 }(typeof globalThis !== 'undefined' ? globalThis : this));

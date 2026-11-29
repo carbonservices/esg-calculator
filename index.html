@@ -80,8 +80,8 @@
         .tab-content.active { display: block; animation: fadeIn 0.3s ease-in-out; }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-        .nav-item.active { background-color: #f1f5f9; color: #0f172a; border-left: 4px solid #3b82f6; font-weight: 600; }
-        html.dark .nav-item.active { background-color: rgba(255, 255, 255, 0.1); color: white; font-weight: normal; border-left-color: #3b82f6; }
+        .nav-item.active { background-color: rgba(156, 175, 136, 0.25); color: #1f261c; border-left: 4px solid #d9541e; font-weight: 600; }
+        html.dark .nav-item.active { background-color: rgba(255, 255, 255, 0.1); color: white; font-weight: normal; border-left-color: #f97316; }
 
         /* Unified Input Styling shielded from nav components */
         input[type="number"], .std-input, select {
@@ -132,6 +132,85 @@
         .target-bar-marker { position: absolute; top: -4px; bottom: -4px; width: 2px; background-color: #0f172a; }
         html.dark .target-bar-marker { background-color: #f8fafc; }
 
+        /* Sage (#9caf88), Off-White (#f7f5ef) & Burnt Orange (#d9541e) Light Theme */
+        html:not(.dark) body { background-color: #f7f5ef; color: #283124; }
+        html:not(.dark) #landing-hero { background: linear-gradient(135deg, rgba(156, 175, 136, 0.28) 0%, #f7f5ef 65%, #f7f5ef 100%); }
+        html:not(.dark) .bg-white { background-color: #fcfbf7; }
+        html:not(.dark) .bg-slate-50 { background-color: #f7f5ef; }
+        html:not(.dark) .bg-slate-100 { background-color: #efece2; }
+        html:not(.dark) .bg-slate-200 { background-color: rgba(156, 175, 136, 0.24); }
+        html:not(.dark) .hover\:bg-slate-200:hover,
+        html:not(.dark) .hover\:bg-slate-300:hover { background-color: rgba(156, 175, 136, 0.36); }
+        html:not(.dark) .bg-blue-50,
+        html:not(.dark) .bg-blue-100 { background-color: rgba(156, 175, 136, 0.18); }
+        html:not(.dark) .border-slate-200,
+        html:not(.dark) .border-slate-300,
+        html:not(.dark) .border-blue-100,
+        html:not(.dark) .border-blue-200 { border-color: rgba(156, 175, 136, 0.55); }
+        html:not(.dark) .bg-blue-600,
+        html:not(.dark) .bg-indigo-600 { background-color: #d9541e; }
+        html:not(.dark) .bg-slate-700 { background-color: #4e5f3e; }
+        html:not(.dark) .hover\:bg-slate-800:hover { background-color: #3c492f; }
+        html:not(.dark) #instruction-banner { background-color: rgba(156, 175, 136, 0.28); color: #1f261c; border: 1px solid rgba(156, 175, 136, 0.65); }
+        html:not(.dark) #instruction-banner i { color: #d9541e; }
+        html:not(.dark) #instruction-banner button { color: #434b3f; }
+        html:not(.dark) #instruction-banner button:hover { color: #1f261c; }
+        html:not(.dark) .hover\:bg-blue-700:hover,
+        html:not(.dark) .hover\:bg-indigo-700:hover { background-color: #bf4616; }
+        html:not(.dark) .border-blue-600 { border-color: #d9541e; }
+        html:not(.dark) .text-blue-600,
+        html:not(.dark) .text-blue-700 { color: #d9541e; }
+        html:not(.dark) .text-blue-900 { color: #2d3724; }
+        html:not(.dark) .text-blue-100 { color: #fdeee7; }
+        html:not(.dark) .text-slate-900,
+        html:not(.dark) .text-slate-800 { color: #1f261c; }
+        html:not(.dark) .text-slate-700,
+        html:not(.dark) .text-slate-600 { color: #434b3f; }
+        html:not(.dark) .text-slate-500 { color: #646f5e; }
+        html:not(.dark) .target-bar-bg { background-color: #e3e6dc; }
+        html:not(.dark) .target-bar-marker { background-color: #1f261c; }
+        html:not(.dark) input[type="number"],
+        html:not(.dark) .std-input,
+        html:not(.dark) select,
+        html:not(.dark) .gri-tab select,
+        html:not(.dark) .gri-tab input[type="date"],
+        html:not(.dark) .gri-tab input[type="text"],
+        html:not(.dark) .gri-tab input[type="number"],
+        html:not(.dark) .gri-tab input[type="search"],
+        html:not(.dark) .gri-tab textarea {
+            background-color: #fcfbf7;
+            border-color: #b8c7a7;
+            color: #1f261c;
+        }
+        html:not(.dark) input[type="number"]:focus,
+        html:not(.dark) .std-input:focus,
+        html:not(.dark) select:focus,
+        html:not(.dark) .gri-tab select:focus,
+        html:not(.dark) .gri-tab input:focus,
+        html:not(.dark) .gri-tab textarea:focus {
+            border-color: #d9541e;
+            box-shadow: 0 0 0 2px rgba(217, 84, 30, 0.2);
+        }
+        html:not(.dark) input:disabled,
+        html:not(.dark) input[readonly],
+        html:not(.dark) .std-input:disabled,
+        html:not(.dark) .std-input[readonly] {
+            background-color: #efece2;
+            color: #646f5e;
+        }
+        html:not(.dark) input#project_name_inline:focus { background-color: #eaeede !important; color: #1f261c !important; }
+        /* Dark theme primary accent harmonization (#f97316 copper-orange) */
+        html.dark .bg-blue-600,
+        html.dark .bg-indigo-600 { background-color: #f97316; color: #09181e; }
+        html.dark .hover\:bg-blue-700:hover,
+        html.dark .hover\:bg-indigo-700:hover { background-color: #fb923c; }
+        html.dark .border-blue-600 { border-color: #f97316; }
+        html.dark input[type="number"]:focus,
+        html.dark .std-input:focus,
+        html.dark select:focus {
+            border-color: #f97316;
+            box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.22);
+        }
     </style>
 </head>
 
@@ -165,7 +244,7 @@
         
         <!-- Right Action Icons -->
         <div id="nav-actions" class="flex items-center gap-4 sm:gap-5 px-3 sm:px-4 border-l border-transparent transition-colors duration-300 h-full flex-shrink-0 text-slate-500 dark:text-slate-400">
-            <button aria-label="Toggle Theme" onclick="toggleTheme()" class="hover:text-slate-900 dark:hover:text-white transition focus:outline-none" title="Toggle Theme"><i id="theme-icon" class="fa-solid fa-sun"></i></button>
+            <button aria-label="Toggle Theme" onclick="toggleTheme()" class="flex items-center justify-center w-7 h-7 rounded hover:bg-slate-200 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition focus:outline-none" title="Toggle Theme"><i id="theme-icon" class="fa-solid fa-sun text-sm text-amber-500"></i></button>
             <a href="https://github.com/carbonservices" target="_blank" class="hover:text-slate-900 dark:hover:text-white transition" title="GitHub"><i class="fa-brands fa-github"></i></a>
             <a href="https://www.instagram.com/carbonservices" target="_blank" class="hidden sm:block hover:text-slate-900 dark:hover:text-white transition" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
             <a href="mailto:carbon.esgreports@gmail.com" class="hidden sm:block hover:text-slate-900 dark:hover:text-white transition" title="Report Issue"><i class="fa-solid fa-envelope text-base"></i></a>
@@ -823,7 +902,7 @@
                 localStorage.theme = 'light';
             }
             updateThemeIcon();
-            if (typeof Chart !== 'undefined') Chart.defaults.color = document.documentElement.classList.contains('dark') ? '#94a3b8' : '#475569';
+            if (typeof Chart !== 'undefined') Chart.defaults.color = document.documentElement.classList.contains('dark') ? '#94a3b8' : '#434b3f';
         }
 
         function updateThemeIcon() {
@@ -966,18 +1045,19 @@
                 let isActive = hash === appData.activeHash;
                 
                 let activeClass = isActive 
-                    ? 'bg-blue-100 dark:bg-slate-800 border-b-2 border-blue-600 text-blue-700 dark:text-white font-bold' 
+                    ? 'bg-[#9caf88]/25 dark:bg-slate-800 border-b-2 border-[#d9541e] dark:border-[#f97316] text-[#1f261c] dark:text-white font-bold'
                     : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white border-b-2 border-transparent';
                 
-                let iconColor = isActive ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400 dark:text-slate-500';
+                let iconColor = isActive ? 'text-[#d9541e] dark:text-[#f97316]' : 'text-[#646f5e] dark:text-slate-500';
 
                 let tab = document.createElement('div');
-                tab.className = `px-4 h-full flex items-center gap-2 cursor-pointer transition-colors text-sm max-w-[160px] ${activeClass}`;
+                tab.className = `px-3 sm:px-4 h-full flex items-center gap-2 cursor-pointer transition-colors text-sm whitespace-nowrap flex-shrink-0 max-w-[280px] sm:max-w-[340px] ${activeClass}`;
                 tab.onclick = () => switchProject(hash);
+                tab.title = proj.name;
                 const icon = document.createElement('i');
                 icon.className = `fa-solid fa-folder-closed ${iconColor}`;
                 const label = document.createElement('span');
-                label.className = 'truncate';
+                label.className = 'truncate whitespace-nowrap';
                 label.textContent = proj.name;
                 tab.append(icon, label);
                 container.appendChild(tab);
@@ -986,7 +1066,10 @@
 
         function scrollToWorkspace() {
             const workspace = document.getElementById('main-app-container');
-            window.scrollTo({ top: workspace.offsetTop, behavior: 'smooth' });
+            if (workspace) {
+                const topOffset = Math.max(0, workspace.offsetTop - 48);
+                window.scrollTo({ top: topOffset, behavior: 'smooth' });
+            }
         }
 
         function updateInlineProjectName() {
@@ -1390,7 +1473,7 @@
                 };
                 const chartValue = value => value === null ? 0 : value;
                 const show = (id, result, digits = 2) => {
-                    document.getElementById(id).innerText = result.value === null ? '—' : result.value.toFixed(digits);
+                    document.getElementById(id).innerText = result.value === null ? '-' : result.value.toFixed(digits);
                     if (result.error) errors.push(result.error);
                 };
                 const sumElements = (selector, label) => {
@@ -1424,12 +1507,12 @@
                 document.querySelectorAll('.ghg-entry').forEach((row, index) => {
                     const desc = row.querySelector('.ghg-desc').value || 'Unknown';
                     const rowTotal = ghgResult.values[index];
-                    const displayed = rowTotal === null ? '—' : rowTotal.toFixed(2);
+                    const displayed = rowTotal === null ? '-' : rowTotal.toFixed(2);
                     row.querySelector('.ghg-row-total-display').innerText = displayed;
                     if (rowTotal !== null && rowTotal > 0) { ghgLabels.push(desc); ghgData.push(rowTotal); }
                 });
                 if (!ghgData.length) { ghgLabels = ['No Data']; ghgData = [0]; }
-                document.getElementById('res_ghg_total').innerText = ghgResult.total === null ? '—' : ghgResult.total.toFixed(2);
+                document.getElementById('res_ghg_total').innerText = ghgResult.total === null ? '-' : ghgResult.total.toFixed(2);
                 const ghgIntensity = ESGCalculations.intensity(ghgResult.total, rev, 'GHG intensity', 'calculated GHG emissions', 'Total Revenue in BRSR Operational Data');
                 show('res_ghg_intensity', ghgIntensity, 8);
                 const ghgColors = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899', '#14b8a6', '#f43f5e'];
@@ -1467,7 +1550,7 @@
                 errors.push(...energyTotal.errors);
                 const energyPercentage = ESGCalculations.percentage(e_ren, energyTotal.value, 'Renewable energy percentage', 'Renewable Sources', 'total energy');
                 const energyIntensity = ESGCalculations.intensity(energyTotal.value, rev, 'Energy intensity', 'total energy', 'Total Revenue in BRSR Operational Data');
-                document.getElementById('res_nrg_total').innerText = energyTotal.value === null ? '—' : energyTotal.value.toFixed(2);
+                document.getElementById('res_nrg_total').innerText = energyTotal.value === null ? '-' : energyTotal.value.toFixed(2);
                 show('res_nrg_perc', energyPercentage, 2);
                 show('res_nrg_intensity', energyIntensity, 8);
                 if (options.renderVisuals !== false) drawLocalChart('l3', 'localChart_3', 'doughnut', ['Renewable', 'Non-Renewable'], [chartValue(e_ren), chartValue(e_non)], ['#10b981', '#64748b']);
@@ -1683,6 +1766,61 @@
             });
         }
 
+                // URL Hash Routing for Frameworks & Tabs
+        function handleRouteHash() {
+            const rawHash = (window.location.hash || '').replace(/^#\/?/, '').replace(/\/$/, '').trim().toLowerCase();
+            if (!rawHash) return;
+
+            if (rawHash === 'workspace' || rawHash === 'main-app-container') {
+                scrollToWorkspace();
+                return;
+            }
+
+            let targetTab = null;
+            let targetFramework = null;
+
+            if (rawHash === 'gri') {
+                targetFramework = 'gri';
+                targetTab = 'tab-gri-overview';
+            } else if (rawHash === 'brsr') {
+                targetFramework = 'brsr';
+                targetTab = 'tab-dashboard';
+            } else if (rawHash.startsWith('gri-') || rawHash.startsWith('tab-gri-')) {
+                targetFramework = 'gri';
+                const candidate = rawHash.startsWith('tab-') ? rawHash : ('tab-' + rawHash);
+                targetTab = document.getElementById(candidate) ? candidate : 'tab-gri-overview';
+            } else {
+                const candidate = rawHash.startsWith('tab-') ? rawHash : ('tab-' + rawHash);
+                const el = document.getElementById(candidate);
+                if (el) {
+                    targetTab = candidate;
+                    if (el.classList.contains('gri-tab')) {
+                        targetFramework = 'gri';
+                    } else if (!el.classList.contains('shared-tab')) {
+                        targetFramework = 'brsr';
+                    }
+                }
+            }
+
+            if (targetFramework && typeof switchFramework === 'function') {
+                const project = (typeof currentProject === 'function') ? currentProject() : (appData.projects && appData.activeHash ? appData.projects[appData.activeHash] : null);
+                if (project && project.framework !== targetFramework) {
+                    switchFramework(targetFramework);
+                } else if (typeof applyFrameworkUI === 'function') {
+                    applyFrameworkUI();
+                }
+            }
+
+            if (targetTab && typeof openTab === 'function') {
+                openTab(targetTab);
+            }
+
+            scrollToWorkspace();
+            setTimeout(scrollToWorkspace, 60);
+        }
+
+        window.addEventListener('hashchange', handleRouteHash);
+
         // Boot
         window.onload = () => {
             initTheme();
@@ -1695,6 +1833,7 @@
             renderProjectTabs();
             updateFYSelector();
             loadFYToDOM();
+            handleRouteHash();
         };
     </script>
 </body>
