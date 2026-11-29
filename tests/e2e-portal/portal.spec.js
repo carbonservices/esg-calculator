@@ -8,7 +8,7 @@ test('portal pages render without errors and preserve Download Desktop App accen
     const errors = [];
     page.on('pageerror', err => errors.push(err.message));
 
-    for (const route of ['/', '/products/carbon-engine', '/demos', '/blog', '/blog/ehv-transmission-losses-india-grid-esg-decarbonization', '/contact', '/calculator/']) {
+    for (const route of ['/', '/products/carbon-engine', '/demos', '/blog', '/blog/ehv-transmission-losses-india-grid-esg-decarbonization', '/contact', '/sitemap', '/calculator/']) {
         const response = await page.goto(route);
         expect(response.status(), `HTTP status for ${route}`).toBe(200);
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -49,7 +49,7 @@ test('portal remains responsive with zero overflow on 375px mobile viewport', as
     const page = await context.newPage();
     await page.route('https://www.googletagmanager.com/**', route => route.abort());
 
-    for (const route of ['/', '/products/carbon-engine', '/demos', '/blog', '/contact']) {
+    for (const route of ['/', '/products/carbon-engine', '/demos', '/blog', '/contact', '/sitemap']) {
         await page.goto(route);
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         expect(overflow, `Horizontal overflow on 375px mobile for ${route}`).toBeLessThanOrEqual(1);

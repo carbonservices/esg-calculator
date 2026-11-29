@@ -112,6 +112,7 @@ function renderLayout({
     
     <!-- Canonical & SEO Meta -->
     <link rel="canonical" href="${escapeHtml(canonical)}">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
     <meta name="description" content="${escapeHtml(description)}">
     <meta name="keywords" content="${escapeHtml(keywords)}">
     <meta name="author" content="Carbon Services">
@@ -374,6 +375,8 @@ ${JSON.stringify(baseSchema, null, 2)}
                     <h3 class="text-xs font-semibold text-[#1f261c] dark:text-slate-200 uppercase tracking-wider mb-4">Company &amp; Assurance</h3>
                     <ul class="space-y-2.5 text-sm text-[#4a5445] dark:text-slate-300">
                         <li><a href="/contact" class="hover:text-[#d9541e] dark:hover:text-[#5FAEBE] transition-colors">Schedule a Meeting</a></li>
+                        <li><a href="/sitemap" class="hover:text-[#d9541e] dark:hover:text-[#5FAEBE] transition-colors">HTML Sitemap</a></li>
+                        <li><a href="/sitemap.xml" class="hover:text-[#d9541e] dark:hover:text-[#5FAEBE] transition-colors">XML Sitemap</a></li>
                         <li><a href="https://github.com/carbonservices/carbon-engine/issues" target="_blank" rel="noopener noreferrer" class="hover:text-[#d9541e] dark:hover:text-[#5FAEBE] transition-colors">Issue Tracker 🐞</a></li>
                     </ul>
                 </div>

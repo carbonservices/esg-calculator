@@ -25,6 +25,7 @@ test('Netlify output contains only browser application assets', () => {
         'demos/index.html',
         'blog/index.html',
         'contact/index.html',
+        'sitemap/index.html',
         'sitemap.xml',
         'robots.txt',
         'js/calculations.js',

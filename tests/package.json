@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "check": "node --check ../server.js && node --check ../scripts/build.js && node --check ../src/components/layout.js && node --check ../src/pages/home.js && node --check ../src/pages/carbon-engine.js && node --check ../src/pages/demos.js && node --check ../src/pages/blog-index.js && node --check ../src/pages/blog-post.js && node --check ../src/pages/contact.js && node --check ../netlify/functions/feedback.js && node --check ../netlify/functions/report-bug.js && node --check build-site.js && node --check ../js/project-data.js && node --check ../js/pdf-export.js && node --check ../js/calculations.js && node --check ../js/gri-scoring.js && node --check ../js/gri-metrics.js && node --check ../js/gri-data.js && node --check ../js/gri.js",
+    "check": "node --check ../server.js && node --check ../scripts/build.js && node --check ../src/components/layout.js && node --check ../src/pages/home.js && node --check ../src/pages/carbon-engine.js && node --check ../src/pages/demos.js && node --check ../src/pages/blog-index.js && node --check ../src/pages/blog-post.js && node --check ../src/pages/contact.js && node --check ../src/pages/sitemap.js && node --check ../netlify/functions/feedback.js && node --check ../netlify/functions/report-bug.js && node --check build-site.js && node --check ../js/project-data.js && node --check ../js/pdf-export.js && node --check ../js/calculations.js && node --check ../js/gri-scoring.js && node --check ../js/gri-metrics.js && node --check ../js/gri-data.js && node --check ../js/gri.js",
     "test": "npm run check && node --test *.test.js",
     "test:e2e": "playwright test",
     "test:portal": "playwright test --config=playwright.portal.config.js"

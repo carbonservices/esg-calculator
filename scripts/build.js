@@ -9,6 +9,7 @@ const { renderDemosPage } = require('../src/pages/demos');
 const { renderBlogIndexPage } = require('../src/pages/blog-index');
 const { renderBlogPostPage } = require('../src/pages/blog-post');
 const { renderContactPage } = require('../src/pages/contact');
+const { renderSitemapPage } = require('../src/pages/sitemap');
 
 const root = path.resolve(__dirname, '..');
 const dist = path.join(root, 'dist');
@@ -263,11 +264,16 @@ function build() {
         fs.writeFileSync(path.join(postDir, 'index.html'), postHtml, 'utf8');
     }
 
-    // 8. Render Contact Page & Custom 404 Page
+    // 8. Render Contact Page, Sitemap Page & Custom 404 Page
     console.log('Rendering Contact Page...');
     const contactDir = path.join(dist, 'contact');
     fs.mkdirSync(contactDir, { recursive: true });
     fs.writeFileSync(path.join(contactDir, 'index.html'), renderContactPage(), 'utf8');
+
+    console.log('Rendering HTML Sitemap Page...');
+    const sitemapDir = path.join(dist, 'sitemap');
+    fs.mkdirSync(sitemapDir, { recursive: true });
+    fs.writeFileSync(path.join(sitemapDir, 'index.html'), renderSitemapPage(blogPosts), 'utf8');
 
     console.log('Rendering 404 Page...');
     const notFoundHtml = renderLayout({
@@ -456,7 +462,8 @@ function build() {
         { loc: 'https://carbonesg.online/calculator/', priority: '0.9', changefreq: 'monthly' },
         { loc: 'https://carbonesg.online/demos', priority: '0.8', changefreq: 'monthly' },
         { loc: 'https://carbonesg.online/blog', priority: '0.8', changefreq: 'daily' },
-        { loc: 'https://carbonesg.online/contact', priority: '0.7', changefreq: 'monthly' }
+        { loc: 'https://carbonesg.online/contact', priority: '0.7', changefreq: 'monthly' },
+        { loc: 'https://carbonesg.online/sitemap', priority: '0.5', changefreq: 'weekly' }
     ];
 
     const postUrls = blogPosts.map(p => ({
@@ -470,12 +477,13 @@ function build() {
     const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${allUrls.map(u => `  <url>
-    <loc>${u.loc}</loc>
-    <lastmod>${u.lastmod || now}</lastmod>
-    <changefreq>${u.changefreq}</changefreq>
-    <priority>${u.priority}</priority>
+    <loc>${escapeHtml(u.loc)}</loc>
+    <lastmod>${escapeHtml(u.lastmod || now)}</lastmod>
+    <changefreq>${escapeHtml(u.changefreq)}</changefreq>
+    <priority>${escapeHtml(u.priority)}</priority>
   </url>`).join('\n')}
-</urlset>`;
+</urlset>
+`;
 
     fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemapXml, 'utf8');
 
