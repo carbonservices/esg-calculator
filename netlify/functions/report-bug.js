@@ -1,37 +1,17 @@
-const CORS_HEADERS = {
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-    'Access-Control-Allow-Methods': 'POST, OPTIONS'
-};
+const {
+    jsonResponse,
+    parsePostRequest,
+    extractContactEmail,
+    createGitHubIssue
+} = require('./lib/github-issues');
 
-exports.handler = async function (event, context) {
-    if (event.httpMethod === 'OPTIONS') {
-        return {
-            statusCode: 204,
-            headers: CORS_HEADERS,
-            body: ''
-        };
+exports.handler = async function (event) {
+    const parsed = parsePostRequest(event);
+    if (parsed.response) {
+        return parsed.response;
     }
 
-    if (event.httpMethod !== 'POST') {
-        return {
-            statusCode: 405,
-            headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ error: 'Method Not Allowed' })
-        };
-    }
-
-    let payload;
-    try {
-        payload = JSON.parse(event.body || '{}');
-    } catch (e) {
-        return {
-            statusCode: 400,
-            headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ error: 'Invalid JSON payload' })
-        };
-    }
-
+    const payload = parsed.payload;
     const {
         title,
         description,
@@ -41,43 +21,16 @@ exports.handler = async function (event, context) {
         markdown,
         logs,
         sys_info,
-        model_info,
-        contact_email,
-        email
+        model_info
     } = payload;
 
-    const rawContactEmail = typeof contact_email === 'string'
-        ? contact_email.trim()
-        : (typeof email === 'string' ? email.trim() : '');
-    const cleanContactEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawContactEmail)
-        ? rawContactEmail
-        : '';
+    const cleanContactEmail = extractContactEmail(payload);
 
     if (!title && !description && !markdown) {
-        return {
-            statusCode: 400,
-            headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ error: 'Missing required bug report fields (title, description)' })
-        };
+        return jsonResponse(400, { error: 'Missing required bug report fields (title, description)' });
     }
 
-    const token = process.env.GITHUB_TOKEN || process.env.GITHUB_BOT_TOKEN;
-    if (!token) {
-        return {
-            statusCode: 503,
-            headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                error: 'GitHub issue filing token is not configured on this server.',
-                canFallbackToBrowser: true
-            })
-        };
-    }
-
-    const owner = process.env.GITHUB_REPO_OWNER || 'carbonservices';
-    const repo = process.env.GITHUB_REPO_NAME || 'carbon-engine';
-
-    let rawTitle = (title || 'User Bug Report').trim();
-    // Use ladybird emoji 🐞 for bug reports
+    const rawTitle = (title || 'User Bug Report').trim();
     let finalTitle = rawTitle;
     if (!finalTitle.includes('🐞')) {
         if (!finalTitle.toLowerCase().startsWith('[bug]')) {
@@ -100,7 +53,7 @@ exports.handler = async function (event, context) {
             sections.push(`### Steps to Reproduce\n${steps}`);
         }
         if (severity) {
-            sections.push(`### Severity\n**${severity.toUpperCase()}**`);
+            sections.push(`### Severity\n**${String(severity).toUpperCase()}**`);
         }
         if (version) {
             sections.push(`### Application Version\n\`${version}\``);
@@ -114,67 +67,15 @@ exports.handler = async function (event, context) {
         if (logs) {
             sections.push(`### Application Logs (Redacted)\n<details><summary>Click to view sanitized logs</summary>\n\n\`\`\`text\n${logs}\n\`\`\`\n</details>`);
         }
-        sections.push(`\n---\n*Filed automatically via Carbon ESG Diagnostics Service.*`);
+        sections.push('\n---\n*Filed automatically via Carbon ESG Diagnostics Service.*');
         finalBody = sections.join('\n\n');
     } else if (cleanContactEmail && !finalBody.includes(cleanContactEmail)) {
         finalBody = `### Contact Email\n\`${cleanContactEmail}\`\n\n${finalBody}`;
     }
 
-    const labels = ['bug', 'user-report', '🐞'];
-    if (severity && typeof severity === 'string') {
-        const cleanSev = severity.trim().toLowerCase();
-        if (['low', 'medium', 'high', 'critical'].includes(cleanSev)) {
-            labels.push(`severity: ${cleanSev}`);
-        }
-    }
-
-    try {
-        const response = await fetch(`https://api.github.com/repos/${owner}/${repo}/issues`, {
-            method: 'POST',
-            headers: {
-                'Accept': 'application/vnd.github+json',
-                'Authorization': `Bearer ${token}`,
-                'Content-Type': 'application/json',
-                'X-GitHub-Api-Version': '2022-11-28',
-                'User-Agent': 'CarbonESG-Diagnostics-Proxy'
-            },
-            body: JSON.stringify({
-                title: finalTitle,
-                body: finalBody,
-                labels
-            })
-        });
-
-        const data = await response.json().catch(() => ({}));
-
-        if (!response.ok) {
-            return {
-                statusCode: response.status,
-                headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    error: data.message || `GitHub API error (HTTP ${response.status})`,
-                    details: data
-                })
-            };
-        }
-
-        return {
-            statusCode: 201,
-            headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                success: true,
-                issue_number: data.number,
-                issue_url: data.html_url
-            })
-        };
-    } catch (err) {
-        return {
-            statusCode: 502,
-            headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                error: `Failed to contact GitHub API: ${err.message}`
-            })
-        };
-    }
+    return createGitHubIssue({
+        title: finalTitle,
+        body: finalBody,
+        labels: ['bug']
+    });
 };
-

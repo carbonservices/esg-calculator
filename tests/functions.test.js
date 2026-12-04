@@ -107,6 +107,7 @@ test('report-bug sends JSON Content-Type and contact_email to GitHub issues API'
         assert.equal(capturedInit.headers['Content-Type'], 'application/json');
         const sent = JSON.parse(capturedInit.body);
         assert.match(sent.body, /user@example\.com/);
+        assert.deepEqual(sent.labels, ['bug']);
         const data = JSON.parse(res.body);
         assert.equal(data.success, true);
         assert.equal(data.issue_number, 42);
@@ -146,6 +147,45 @@ test('feedback sends JSON Content-Type and includes contact_email even with preb
         assert.equal(capturedInit.headers['Content-Type'], 'application/json');
         const sent = JSON.parse(capturedInit.body);
         assert.match(sent.body, /reporter@example\.org/);
+        assert.equal(sent.labels, undefined);
+    } finally {
+        global.fetch = prevFetch;
+        if (prevToken !== undefined) process.env.GITHUB_TOKEN = prevToken;
+        else delete process.env.GITHUB_TOKEN;
+    }
+});
+
+test('report-bug retries without labels when GitHub returns 422', async () => {
+    const prevToken = process.env.GITHUB_TOKEN;
+    const prevFetch = global.fetch;
+    const payloads = [];
+
+    process.env.GITHUB_TOKEN = 'test-token';
+    global.fetch = async (url, init) => {
+        payloads.push(JSON.parse(init.body));
+        if (payloads.length === 1) {
+            return {
+                ok: false,
+                status: 422,
+                json: async () => ({ message: 'Validation Failed', errors: [{ resource: 'Label', code: 'invalid' }] })
+            };
+        }
+        return {
+            ok: true,
+            status: 201,
+            json: async () => ({ number: 44, html_url: 'https://github.com/carbonservices/carbon-engine/issues/44' })
+        };
+    };
+
+    try {
+        const res = await reportBug.handler({
+            httpMethod: 'POST',
+            body: JSON.stringify({ title: 'Bug with label rejection', description: 'Details' })
+        });
+        assert.equal(res.statusCode, 201);
+        assert.equal(payloads.length, 2);
+        assert.deepEqual(payloads[0].labels, ['bug']);
+        assert.equal(payloads[1].labels, undefined);
     } finally {
         global.fetch = prevFetch;
         if (prevToken !== undefined) process.env.GITHUB_TOKEN = prevToken;
