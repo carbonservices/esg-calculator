@@ -4,29 +4,6 @@ const CORS_HEADERS = {
     'Access-Control-Allow-Methods': 'POST, OPTIONS'
 };
 
-async function sendNotificationEmail({ subject, text }) {
-    const toEmail = process.env.NOTIFICATION_EMAIL || 'carbon.esgreports@gmail.com';
-    if (process.env.RESEND_API_KEY) {
-        try {
-            await fetch('https://api.resend.com/emails', {
-                method: 'POST',
-                headers: {
-                    'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    from: process.env.RESEND_FROM || 'Carbon ESG Notifications <onboarding@resend.dev>',
-                    to: [toEmail],
-                    subject,
-                    text
-                })
-            });
-        } catch (e) {
-            console.error('Email dispatch error:', e);
-        }
-    }
-}
-
 exports.handler = async function (event, context) {
     if (event.httpMethod === 'OPTIONS') {
         return {
@@ -64,8 +41,17 @@ exports.handler = async function (event, context) {
         markdown,
         logs,
         sys_info,
-        model_info
+        model_info,
+        contact_email,
+        email
     } = payload;
+
+    const rawContactEmail = typeof contact_email === 'string'
+        ? contact_email.trim()
+        : (typeof email === 'string' ? email.trim() : '');
+    const cleanContactEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawContactEmail)
+        ? rawContactEmail
+        : '';
 
     if (!title && !description && !markdown) {
         return {
@@ -104,6 +90,9 @@ exports.handler = async function (event, context) {
     let finalBody = markdown;
     if (!finalBody) {
         const sections = [];
+        if (cleanContactEmail) {
+            sections.push(`### Contact Email\n\`${cleanContactEmail}\``);
+        }
         if (description) {
             sections.push(`### 🐞 Bug Description\n${description}`);
         }
@@ -127,6 +116,8 @@ exports.handler = async function (event, context) {
         }
         sections.push(`\n---\n*Filed automatically via Carbon ESG Diagnostics Service.*`);
         finalBody = sections.join('\n\n');
+    } else if (cleanContactEmail && !finalBody.includes(cleanContactEmail)) {
+        finalBody = `### Contact Email\n\`${cleanContactEmail}\`\n\n${finalBody}`;
     }
 
     const labels = ['bug', 'user-report', '🐞'];
@@ -137,15 +128,13 @@ exports.handler = async function (event, context) {
         }
     }
 
-    // Optional direct email notification if RESEND_API_KEY is configured
-    await sendNotificationEmail({ subject: finalTitle, text: finalBody });
-
     try {
         const response = await fetch(`https://api.github.com/repos/${owner}/${repo}/issues`, {
             method: 'POST',
             headers: {
                 'Accept': 'application/vnd.github+json',
                 'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json',
                 'X-GitHub-Api-Version': '2022-11-28',
                 'User-Agent': 'CarbonESG-Diagnostics-Proxy'
             },

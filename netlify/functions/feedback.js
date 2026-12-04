@@ -4,29 +4,6 @@ const CORS_HEADERS = {
     'Access-Control-Allow-Methods': 'POST, OPTIONS'
 };
 
-async function sendNotificationEmail({ subject, text }) {
-    const toEmail = process.env.NOTIFICATION_EMAIL || 'carbon.esgreports@gmail.com';
-    if (process.env.RESEND_API_KEY) {
-        try {
-            await fetch('https://api.resend.com/emails', {
-                method: 'POST',
-                headers: {
-                    'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    from: process.env.RESEND_FROM || 'Carbon ESG Notifications <onboarding@resend.dev>',
-                    to: [toEmail],
-                    subject,
-                    text
-                })
-            });
-        } catch (e) {
-            console.error('Email dispatch error:', e);
-        }
-    }
-}
-
 exports.handler = async function (event, context) {
     if (event.httpMethod === 'OPTIONS') {
         return {
@@ -61,8 +38,17 @@ exports.handler = async function (event, context) {
         comments,
         version,
         markdown,
-        sys_info
+        sys_info,
+        contact_email,
+        email
     } = payload;
+
+    const rawContactEmail = typeof contact_email === 'string'
+        ? contact_email.trim()
+        : (typeof email === 'string' ? email.trim() : '');
+    const cleanContactEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawContactEmail)
+        ? rawContactEmail
+        : '';
 
     const token = process.env.GITHUB_TOKEN || process.env.GITHUB_BOT_TOKEN;
     if (!token) {
@@ -88,9 +74,12 @@ exports.handler = async function (event, context) {
         const stars = '★'.repeat(numRating) + '☆'.repeat(5 - numRating);
         const sections = [
             `### Rating: ${stars} (${numRating}/5)`,
-            `**Category:** ${catName}`,
-            `### User Comments\n${(comments || '').trim() || '_No comments provided._'}`
+            `**Category:** ${catName}`
         ];
+        if (cleanContactEmail) {
+            sections.push(`### Contact Email\n\`${cleanContactEmail}\``);
+        }
+        sections.push(`### User Comments\n${(comments || '').trim() || '_No comments provided._'}`);
         if (version) {
             sections.push(`### Application Version\n\`${version}\``);
         }
@@ -99,12 +88,11 @@ exports.handler = async function (event, context) {
         }
         sections.push(`\n---\n*Submitted via Carbon ESG in-app feedback collector.*`);
         finalBody = sections.join('\n\n');
+    } else if (cleanContactEmail && !finalBody.includes(cleanContactEmail)) {
+        finalBody = `### Contact Email\n\`${cleanContactEmail}\`\n\n${finalBody}`;
     }
 
     const labels = ['feedback', 'rating', `${numRating}-star`];
-
-    // Optional direct email notification if RESEND_API_KEY is configured
-    await sendNotificationEmail({ subject: finalTitle, text: finalBody });
 
     try {
         const response = await fetch(`https://api.github.com/repos/${owner}/${repo}/issues`, {
@@ -112,6 +100,7 @@ exports.handler = async function (event, context) {
             headers: {
                 'Accept': 'application/vnd.github+json',
                 'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json',
                 'X-GitHub-Api-Version': '2022-11-28',
                 'User-Agent': 'CarbonESG-Diagnostics-Proxy'
             },

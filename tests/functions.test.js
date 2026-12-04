@@ -74,3 +74,81 @@ test('feedback returns 503 when no GITHUB_TOKEN is configured', async () => {
         if (prevBotToken) process.env.GITHUB_BOT_TOKEN = prevBotToken;
     }
 });
+
+test('report-bug sends JSON Content-Type and contact_email to GitHub issues API', async () => {
+    const prevToken = process.env.GITHUB_TOKEN;
+    const prevFetch = global.fetch;
+    let capturedUrl = '';
+    let capturedInit = null;
+
+    process.env.GITHUB_TOKEN = 'test-token';
+    global.fetch = async (url, init) => {
+        capturedUrl = url;
+        capturedInit = init;
+        return {
+            ok: true,
+            status: 201,
+            json: async () => ({ number: 42, html_url: 'https://github.com/carbonservices/carbon-engine/issues/42' })
+        };
+    };
+
+    try {
+        const res = await reportBug.handler({
+            httpMethod: 'POST',
+            body: JSON.stringify({
+                title: 'Crash on PDF load',
+                description: 'Crashes on page 12',
+                severity: 'high',
+                contact_email: 'user@example.com'
+            })
+        });
+        assert.equal(res.statusCode, 201);
+        assert.equal(capturedUrl, 'https://api.github.com/repos/carbonservices/carbon-engine/issues');
+        assert.equal(capturedInit.headers['Content-Type'], 'application/json');
+        const sent = JSON.parse(capturedInit.body);
+        assert.match(sent.body, /user@example\.com/);
+        const data = JSON.parse(res.body);
+        assert.equal(data.success, true);
+        assert.equal(data.issue_number, 42);
+    } finally {
+        global.fetch = prevFetch;
+        if (prevToken !== undefined) process.env.GITHUB_TOKEN = prevToken;
+        else delete process.env.GITHUB_TOKEN;
+    }
+});
+
+test('feedback sends JSON Content-Type and includes contact_email even with prebuilt markdown', async () => {
+    const prevToken = process.env.GITHUB_TOKEN;
+    const prevFetch = global.fetch;
+    let capturedInit = null;
+
+    process.env.GITHUB_TOKEN = 'test-token';
+    global.fetch = async (url, init) => {
+        capturedInit = init;
+        return {
+            ok: true,
+            status: 201,
+            json: async () => ({ number: 43, html_url: 'https://github.com/carbonservices/carbon-engine/issues/43' })
+        };
+    };
+
+    try {
+        const res = await feedback.handler({
+            httpMethod: 'POST',
+            body: JSON.stringify({
+                rating: 4,
+                category: 'Performance',
+                markdown: '### Comments\nUseful tool',
+                contact_email: 'reporter@example.org'
+            })
+        });
+        assert.equal(res.statusCode, 201);
+        assert.equal(capturedInit.headers['Content-Type'], 'application/json');
+        const sent = JSON.parse(capturedInit.body);
+        assert.match(sent.body, /reporter@example\.org/);
+    } finally {
+        global.fetch = prevFetch;
+        if (prevToken !== undefined) process.env.GITHUB_TOKEN = prevToken;
+        else delete process.env.GITHUB_TOKEN;
+    }
+});
