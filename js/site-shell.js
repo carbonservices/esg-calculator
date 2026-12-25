@@ -8,10 +8,55 @@
         });
     }
 
+    // Zero-network heuristic for UI toggle state (Google Consent Mode v2 region codes enforce IP-level blocking)
+    function isLikelyEuUkVisitor() {
+        try {
+            const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+            return /^Europe\//.test(tz) ||
+                /^Atlantic\/(?:Azores|Canary|Faroe|Madeira|Reykjavik)$/.test(tz);
+        } catch {
+            return false;
+        }
+    }
+
+    const requiresAnalyticsOptIn = isLikelyEuUkVisitor();
+
+    function applyAnalyticsControlUI() {
+        const analyticsBox = document.getElementById('cookie-pref-analytics');
+        const analyticsRow = document.getElementById('cookie-pref-analytics-row');
+        const analyticsDesc = document.getElementById('cookie-pref-analytics-desc');
+        const bannerCopy = document.getElementById('cookie-banner-copy');
+        const current = window.__carbonEsgConsent;
+
+        if (!requiresAnalyticsOptIn) {
+            if (analyticsBox) {
+                analyticsBox.checked = true;
+                analyticsBox.disabled = true;
+            }
+            return;
+        }
+
+        if (bannerCopy) {
+            bannerCopy.textContent = 'Essential storage keeps the site working. Optional analytics and marketing cookies load only with your consent.';
+        }
+        if (analyticsDesc) {
+            analyticsDesc.textContent = 'Optional cookies to measure page views and readership.';
+        }
+        if (analyticsRow) analyticsRow.classList.add('cursor-pointer');
+        if (analyticsBox) {
+            analyticsBox.disabled = false;
+            analyticsBox.checked = Boolean(current && current.analytics === true);
+            analyticsBox.classList.add('cursor-pointer');
+        }
+    }
+
     function setCookieConsent(prefs) {
+        const analyticsEnabled = requiresAnalyticsOptIn
+            ? Boolean(prefs && prefs.analytics)
+            : true;
         const normalized = {
-            v: 1,
-            analytics: Boolean(prefs && prefs.analytics),
+            v: 2,
+            analytics: analyticsEnabled,
             marketing: Boolean(prefs && prefs.marketing)
         };
         try {
@@ -39,10 +84,9 @@
 
     function openCookieNotice() {
         const dialog = document.getElementById('cookie-prefs-dialog');
-        const analyticsBox = document.getElementById('cookie-pref-analytics');
         const marketingBox = document.getElementById('cookie-pref-marketing');
         const current = window.__carbonEsgConsent;
-        if (analyticsBox) analyticsBox.checked = Boolean(current && current.analytics);
+        applyAnalyticsControlUI();
         if (marketingBox) marketingBox.checked = Boolean(current && current.marketing);
         if (dialog && typeof dialog.showModal === 'function') {
             if (!dialog.open) dialog.showModal();
@@ -58,10 +102,12 @@
         const analyticsBox = document.getElementById('cookie-pref-analytics');
         const marketingBox = document.getElementById('cookie-pref-marketing');
 
+        applyAnalyticsControlUI();
+
         const acceptAll = () => setCookieConsent({ analytics: true, marketing: true });
-        const rejectAll = () => setCookieConsent({ analytics: false, marketing: false });
+        const rejectOptional = () => setCookieConsent({ analytics: false, marketing: false });
         const savePrefs = () => setCookieConsent({
-            analytics: Boolean(analyticsBox && analyticsBox.checked),
+            analytics: requiresAnalyticsOptIn ? Boolean(analyticsBox && analyticsBox.checked) : true,
             marketing: Boolean(marketingBox && marketingBox.checked)
         });
 
@@ -71,10 +117,10 @@
         };
 
         bind('cookie-manage-btn', openCookieNotice);
-        bind('cookie-decline-btn', rejectAll);
+        bind('cookie-decline-btn', rejectOptional);
         bind('cookie-accept-btn', acceptAll);
         bind('cookie-prefs-close-btn', () => { if (dialog && dialog.open) dialog.close(); });
-        bind('cookie-prefs-reject-btn', rejectAll);
+        bind('cookie-prefs-reject-btn', rejectOptional);
         bind('cookie-prefs-save-btn', savePrefs);
         bind('cookie-prefs-accept-btn', acceptAll);
 

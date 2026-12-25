@@ -14,6 +14,12 @@ const BING_SITE_VERIFICATION = getValidatedEnv('BING_SITE_VERIFICATION', /^[a-zA
 const EDITORIAL_CSS_VERSION = getAssetVersion('assets/editorial.css');
 const SITE_SHELL_JS_VERSION = getAssetVersion('js/site-shell.js');
 
+const EEA_UK_CH_REGIONS = [
+    'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE',
+    'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
+    'IS', 'LI', 'NO', 'GB', 'CH'
+];
+
 function renderLayout({
     title = DEFAULT_META.title,
     description = DEFAULT_META.description,
@@ -195,19 +201,43 @@ ${JSON.stringify(baseSchema, null, 2)}
                 else if (raw === 'denied') prefs = { analytics: false, marketing: false };
                 else if (raw) {
                     var parsed = JSON.parse(raw);
-                    if (parsed && typeof parsed.analytics === 'boolean') {
-                        prefs = { analytics: parsed.analytics, marketing: Boolean(parsed.marketing) };
+                    if (parsed && typeof parsed.marketing === 'boolean') {
+                        prefs = {
+                            analytics: typeof parsed.analytics === 'boolean' ? parsed.analytics : undefined,
+                            marketing: parsed.marketing
+                        };
                     }
                 }
             } catch (e) {}
             window.__carbonEsgConsent = prefs;
+
+            // Strict opt-in default for EEA, UK, and Switzerland (Google Consent Mode v2 region scoping)
             gtag('consent', 'default', {
-                analytics_storage: prefs && prefs.analytics ? 'granted' : 'denied',
+                analytics_storage: 'denied',
                 ad_storage: 'denied',
                 ad_user_data: 'denied',
                 ad_personalization: 'denied',
-                wait_for_update: 500
+                wait_for_update: 500,
+                region: ${JSON.stringify(EEA_UK_CH_REGIONS)}
             });
+
+            // Rest of world: site analytics on by default; ad signals stay denied
+            gtag('consent', 'default', {
+                analytics_storage: 'granted',
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied'
+            });
+
+            // Apply saved explicit visitor preference immediately
+            if (prefs && typeof prefs.analytics === 'boolean') {
+                gtag('consent', 'update', {
+                    analytics_storage: prefs.analytics ? 'granted' : 'denied',
+                    ad_storage: 'denied',
+                    ad_user_data: 'denied',
+                    ad_personalization: 'denied'
+                });
+            }
         })();
         gtag('js', new Date());
         gtag('config', '${GA4_MEASUREMENT_ID}');
