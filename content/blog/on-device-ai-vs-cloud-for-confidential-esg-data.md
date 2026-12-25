@@ -17,8 +17,6 @@ However, a dangerous architectural shortcut has become widespread: **routing con
 
 In this article, we examine the legal, financial, and regulatory hazards of cloud AI for corporate ESG data, and explain why **on-device, local execution** is rapidly becoming the non-negotiable standard.
 
----
-
 ## 1. What Really Lives in Your ESG Documents?
 
 Many executives mistakenly view ESG reporting as non-sensitive environmental data. In reality, statutory sustainability documents contain some of an organization's most closely guarded operational secrets:
@@ -29,8 +27,6 @@ Many executives mistakenly view ESG reporting as non-sensitive environmental dat
 * **Unreleased Financial Allocations:** Environmental capital expenditure (CapEx) budgets and green transition investments reveal future strategic priorities.
 
 Uploading this data to third-party cloud servers before formal statutory publication creates serious compliance exposure under **Insider Trading regulations (SEBI PIT Rules)** and corporate governance mandates.
-
----
 
 ## 2. The Cloud AI Dilemma: Four Structural Risks
 
@@ -81,8 +77,6 @@ Processing hundreds or thousands of high-resolution PDF pages with external mult
 
 Many sensitive manufacturing facilities, power generation plants, and defense contractors operate strictly air-gapped networks. Cloud-dependent tools cannot function in these secure environments.
 
----
-
 ## 3. A Practical Alternative: On-Device C++ AI Engines
 
 Compact open-weights quantized models paired with efficient C++ inference runtimes (such as `llama.cpp` and `ggml`) make local document analysis feasible on ordinary laptops and workstations.
@@ -95,8 +89,6 @@ Modern multi-core CPUs with AVX2 support—and optional GPUs when compiled with 
 3. **Standard Workstation Support:** Pre-built installers run on x86_64 CPUs with AVX2 instructions on Windows and Linux, with NVIDIA CUDA acceleration available in CUDA source builds.
 4. **Zero Recurring Subscriptions:** Free and open-source under GPLv3 with no per-page or per-token API charges.
 
----
-
 ## 4. Architectural Comparison: Cloud vs. On-Device
 
 | Capability | Public Cloud SaaS AI | Carbon Engine On-Device |
@@ -106,8 +98,6 @@ Modern multi-core CPUs with AVX2 support—and optional GPUs when compiled with 
 | **SEBI PIT Sensitivity** | Draft filings transit vendor servers | **Unpublished records stay on internal hardware** |
 | **Execution Environment** | Remote vendor cloud queue | **Local C++ runtime on your workstation** |
 | **Software Licensing** | Recurring per-seat or per-token billing | **Free & open-source (GPLv3)** |
-
----
 
 ## Conclusion: Privacy as a Foundation
 

@@ -35,273 +35,231 @@ function renderCarbonEnginePage() {
     ];
 
     const content = `
-    <!-- Header Hero -->
-    <section class="py-16 lg:py-20 border-b border-[#9caf88]/45 dark:border-[#1c4452] bg-gradient-to-b from-[#9caf88]/25 via-[#f7f5ef] to-[#f7f5ef] dark:from-[#0d2229] dark:to-[#09181e] transition-colors">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl space-y-5">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#9caf88]/25 text-[#37462c] border border-[#9caf88]/60 dark:bg-[#5FAEBE]/15 dark:text-[#5FAEBE] dark:border-[#5FAEBE]/30 text-xs font-mono font-medium">
-                    <i class="fa-solid fa-code-branch text-[#d9541e] dark:text-[#5FAEBE]"></i> Free &amp; Open-Source Desktop Application
-                </div>
-                <h1 class="text-4xl sm:text-5xl font-extrabold text-[#1f261c] dark:text-white tracking-tight leading-tight">
-                    Carbon Engine: Private, <br>
-                    <span class="text-[#d9541e] dark:text-[#f97316]">On-Device Document Extraction</span>
+    <!-- Editorial Hero Blended with Industrial Transition Illustration -->
+    <section class="relative overflow-hidden py-16 sm:py-24 border-b border-[#9caf88]/40 dark:border-[#1c4452] bg-[#f7f5ef] dark:bg-[#09181e]" style="isolation: isolate;">
+        <img
+            src="/assets/blog/cop31/india-clean-industry-landscape.jpg"
+            alt="Editorial illustration of industrial facilities transitioning alongside solar farms, wind turbines, clean rivers, and farmland"
+            width="1600"
+            height="900"
+            fetchpriority="high"
+            class="absolute inset-0 w-full h-full object-cover object-right opacity-65 dark:opacity-28 pointer-events-none select-none"
+        >
+        <div class="editorial-hero-scrim absolute inset-0 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-2xl space-y-5">
+                <p class="text-xs font-medium tracking-wide text-[#4e5f3e] dark:text-[#7bc0cd]">Desktop application &middot; Free and open-source</p>
+                <h1 class="editorial-h1 text-[#1e271c] dark:text-[#f4f3ee]">
+                    Carbon Engine: private document extraction on your own desk
                 </h1>
-                <p class="text-base sm:text-lg text-[#4a5445] dark:text-slate-300 leading-relaxed font-normal">
-                    Carbon Engine reads annual report PDFs, Excel spreadsheets, and receipt images locally to help you draft SEBI BRSR filings without sending source files to the cloud. After on-device AI populates mandatory KPIs and narratives using statutory BRSR wording, you can verify citations, fill missing fields, and update any inferred entry before export.
+                <p class="editorial-prose text-base sm:text-lg text-[#384233] dark:text-slate-200">
+                    Read annual report PDFs, Excel spreadsheets, and receipt images locally to draft SEBI BRSR filings without uploading files to external servers. Verify citations, fill missing fields, and edit every line before export.
                 </p>
                 <div class="pt-2 flex flex-wrap gap-3.5">
-                    <a href="#download" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#d9541e] hover:bg-[#bf4616] text-white dark:bg-[#f97316] dark:hover:bg-[#fb923c] dark:text-[#09181e] font-bold text-sm transition-all shadow-lg shadow-[#d9541e]/20 dark:shadow-[#f97316]/25">
-                        <i class="fa-solid fa-download"></i> Download Free App
+                    <a href="#download" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#c2491a] hover:bg-[#a63d14] text-white dark:bg-[#e8792c] dark:hover:bg-[#f2914b] dark:text-[#09181e] font-semibold text-sm">
+                        <i class="fa-solid fa-download text-xs" aria-hidden="true"></i> Download Free App
                     </a>
-                    <a href="/demos" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#fcfbf7] dark:bg-[#0f2932] hover:bg-[#9caf88]/20 dark:hover:bg-[#143642] text-[#1f261c] dark:text-slate-200 text-sm border border-[#9caf88]/60 dark:border-[#1c4452] transition-colors shadow-sm">
-                        <i class="fa-solid fa-video text-[#d9541e] dark:text-[#5FAEBE]"></i> Watch Video Demo
+                    <a href="/demos" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#fcfbf7]/95 hover:bg-[#efece2] dark:bg-[#0f2932]/90 dark:hover:bg-[#163a47] text-[#1e271c] dark:text-[#cfe9ee] text-sm font-medium border border-[#7f9668]/55 dark:border-[#5FAEBE]/40">
+                        Watch walkthrough
                     </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Capabilities & Consultant Workflow -->
-    <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="rounded-2xl overflow-hidden border border-[#9caf88]/50 dark:border-[#1c4452] bg-[#fcfbf7] dark:bg-[#0d2229] shadow-xl">
-            <div class="p-6 bg-[#efece2] dark:bg-[#061217] border-b border-[#9caf88]/45 dark:border-[#1c4452] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                <div>
-                    <h2 class="text-lg font-bold text-[#1f261c] dark:text-white flex items-center gap-2">
-                        <i class="fa-solid fa-briefcase text-[#d9541e] dark:text-[#5FAEBE]"></i> Reporting Workflow: From Source Files to Review-Ready Drafts
-                    </h2>
-                    <p class="text-xs text-[#646f5e] dark:text-slate-400 mt-1">Four practical steps designed to reduce manual copy-pasting across multi-page filings.</p>
-                </div>
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#9caf88]/25 text-[#37462c] border border-[#9caf88]/60 dark:bg-emerald-500/15 dark:text-emerald-400 dark:border-emerald-500/30 text-xs font-semibold">
-                    <i class="fa-solid fa-circle-check text-[#d9541e] dark:text-emerald-400"></i> Standardized for SEBI BRSR Core
-                </div>
+    <!-- Four-Step Reporting Workflow -->
+    <section class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-14 space-y-2.5">
+            <p class="text-xs font-medium tracking-wide text-[#4e5f3e] dark:text-[#7bc0cd]">Reporting workflow</p>
+            <h2 class="editorial-h2 text-[#1e271c] dark:text-[#f4f3ee]">From source folders to review-ready drafts</h2>
+            <p class="editorial-prose text-sm text-[#4a5445] dark:text-slate-300">Four practical steps designed to reduce manual copy-pasting across multi-page filings.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div class="border-t border-[#9caf88] dark:border-[#2a5b6c] pt-5 space-y-3">
+                <span class="editorial-serif text-3xl text-[#c2491a] dark:text-[#e8792c]">01</span>
+                <h3 class="editorial-serif text-lg text-[#1e271c] dark:text-white">Multi-format ingestion</h3>
+                <p class="text-sm text-[#4a5445] dark:text-slate-300 leading-relaxed">
+                    Add local folders holding annual report PDFs, Excel workbooks (.xlsx), utility bills, receipt images (.png/.jpg), and plain text records.
+                </p>
             </div>
 
-            <!-- 4-Step Practical Journey Grid -->
-            <div class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 bg-[#fcfbf7] dark:bg-[#0d2229]">
-                <!-- Step 1 -->
-                <div class="p-5 rounded-xl border border-[#9caf88]/45 dark:border-[#1c4452] bg-[#f7f5ef] dark:bg-[#0f2932] space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="w-8 h-8 rounded-lg bg-[#9caf88]/30 text-[#37462c] dark:bg-[#5FAEBE]/20 dark:text-[#5FAEBE] flex items-center justify-center font-bold text-xs">01</span>
-                        <i class="fa-solid fa-folder-open text-[#646f5e] dark:text-slate-400"></i>
-                    </div>
-                    <h3 class="text-sm font-bold text-[#1f261c] dark:text-white">Multi-Format Ingestion</h3>
-                    <p class="text-xs text-[#4a5445] dark:text-slate-300 leading-relaxed">
-                        Add local project folders containing annual report PDFs, Excel spreadsheets (.xlsx), utility bills, receipt images (.png/.jpg), and plain text records.
-                    </p>
-                </div>
+            <div class="border-t border-[#9caf88] dark:border-[#2a5b6c] pt-5 space-y-3">
+                <span class="editorial-serif text-3xl text-[#c2491a] dark:text-[#e8792c]">02</span>
+                <h3 class="editorial-serif text-lg text-[#1e271c] dark:text-white">Local extraction</h3>
+                <p class="text-sm text-[#4a5445] dark:text-slate-300 leading-relaxed">
+                    Local Gemma 2 2B and BGE-Small models scan all 17 BRSR sections, populating metrics and narratives using statutory phrasing.
+                </p>
+            </div>
 
-                <!-- Step 2 -->
-                <div class="p-5 rounded-xl border border-[#9caf88]/45 dark:border-[#1c4452] bg-[#f7f5ef] dark:bg-[#0f2932] space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="w-8 h-8 rounded-lg bg-[#d9541e]/15 text-[#d9541e] dark:bg-amber-500/20 dark:text-amber-400 flex items-center justify-center font-bold text-xs">02</span>
-                        <i class="fa-solid fa-wand-magic-sparkles text-[#646f5e] dark:text-slate-400"></i>
-                    </div>
-                    <h3 class="text-sm font-bold text-[#1f261c] dark:text-white">Automated Statutory Extraction</h3>
-                    <p class="text-xs text-[#4a5445] dark:text-slate-300 leading-relaxed">
-                        Local Gemma 2 2B and BGE-Small models scan all 17 BRSR sections, populating metrics and narratives using statutory BRSR phrasing.
-                    </p>
-                </div>
+            <div class="border-t border-[#9caf88] dark:border-[#2a5b6c] pt-5 space-y-3">
+                <span class="editorial-serif text-3xl text-[#c2491a] dark:text-[#e8792c]">03</span>
+                <h3 class="editorial-serif text-lg text-[#1e271c] dark:text-white">Balance validation</h3>
+                <p class="text-sm text-[#4a5445] dark:text-slate-300 leading-relaxed">
+                    Verifies water withdrawal equals consumption plus discharge and flags legacy waste stock discrepancies before external review.
+                </p>
+            </div>
 
-                <!-- Step 3 -->
-                <div class="p-5 rounded-xl border border-[#9caf88]/45 dark:border-[#1c4452] bg-[#f7f5ef] dark:bg-[#0f2932] space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="w-8 h-8 rounded-lg bg-[#9caf88]/30 text-[#37462c] dark:bg-purple-500/20 dark:text-purple-400 flex items-center justify-center font-bold text-xs">03</span>
-                        <i class="fa-solid fa-scale-balanced text-[#646f5e] dark:text-slate-400"></i>
-                    </div>
-                    <h3 class="text-sm font-bold text-[#1f261c] dark:text-white">Mass-Balance Validation</h3>
-                    <p class="text-xs text-[#4a5445] dark:text-slate-300 leading-relaxed">
-                        Catches calculation errors before the statutory auditor sees them. Verifies water withdrawal equals consumption plus discharge and flags waste stock discrepancies.
-                    </p>
-                </div>
-
-                <!-- Step 4 -->
-                <div class="p-5 rounded-xl border border-[#9caf88]/45 dark:border-[#1c4452] bg-[#f7f5ef] dark:bg-[#0f2932] space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="w-8 h-8 rounded-lg bg-[#d9541e]/15 text-[#d9541e] dark:bg-emerald-500/20 dark:text-emerald-400 flex items-center justify-center font-bold text-xs">04</span>
-                        <i class="fa-solid fa-file-pdf text-[#646f5e] dark:text-slate-400"></i>
-                    </div>
-                    <h3 class="text-sm font-bold text-[#1f261c] dark:text-white">Review &amp; Update Data</h3>
-                    <p class="text-xs text-[#4a5445] dark:text-slate-300 leading-relaxed">
-                        Inspect extracted figures side-by-side with source excerpts. Manually update inferred data, fill in missing disclosures, lock verified records, and export client-ready reports.
-                    </p>
-                </div>
+            <div class="border-t border-[#9caf88] dark:border-[#2a5b6c] pt-5 space-y-3">
+                <span class="editorial-serif text-3xl text-[#c2491a] dark:text-[#e8792c]">04</span>
+                <h3 class="editorial-serif text-lg text-[#1e271c] dark:text-white">Review and export</h3>
+                <p class="text-sm text-[#4a5445] dark:text-slate-300 leading-relaxed">
+                    Inspect extracted lines beside source excerpts, fill missing disclosures, lock verified records, and export HTML or PDF reports.
+                </p>
             </div>
         </div>
     </section>
 
-    <!-- Practical Features Grid -->
-    <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-[#9caf88]/45 dark:border-[#1c4452]">
-        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
-            <h2 class="text-xs font-bold text-[#d9541e] dark:text-[#f97316] uppercase tracking-widest">Key Capabilities</h2>
-            <p class="text-3xl font-extrabold text-[#1f261c] dark:text-white">Built for Practical ESG Workflows</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div class="p-6 rounded-xl border border-[#9caf88]/45 dark:border-[#1c4452] bg-[#fcfbf7] dark:bg-[#0f2932] space-y-3 shadow-sm">
-                <div class="w-10 h-10 rounded-lg bg-[#9caf88]/25 text-[#37462c] dark:bg-[#5FAEBE]/15 dark:text-[#5FAEBE] flex items-center justify-center text-lg">
-                    <i class="fa-solid fa-lock"></i>
-                </div>
-                <h3 class="text-base font-bold text-[#1f261c] dark:text-white">Offline Document Processing</h3>
-                <p class="text-xs text-[#4a5445] dark:text-slate-300 leading-relaxed">
-                    Designed to protect unpublished corporate records (SEBI PIT Rules). Once the ~1.65 GB AI models are downloaded, extraction runs offline on your machine.
-                </p>
+    <!-- Practical Capabilities (Open Editorial Columns) -->
+    <section class="py-16 sm:py-20 bg-[#f7f5ef] dark:bg-[#09181e] border-t border-[#9caf88]/40 dark:border-[#1c4452]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-14 space-y-2.5">
+                <p class="text-xs font-medium tracking-wide text-[#4e5f3e] dark:text-[#7bc0cd]">Key capabilities</p>
+                <h2 class="editorial-h2 text-[#1e271c] dark:text-[#f4f3ee]">Built for everyday reporting work</h2>
             </div>
 
-            <div class="p-6 rounded-xl border border-[#9caf88]/45 dark:border-[#1c4452] bg-[#fcfbf7] dark:bg-[#0f2932] space-y-3 shadow-sm">
-                <div class="w-10 h-10 rounded-lg bg-[#9caf88]/25 text-[#37462c] dark:bg-[#5FAEBE]/15 dark:text-[#5FAEBE] flex items-center justify-center text-lg">
-                    <i class="fa-solid fa-microchip"></i>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-10">
+                <div class="border-t border-[#9caf88]/55 dark:border-[#1c4452] pt-5 space-y-2">
+                    <h3 class="editorial-serif text-lg text-[#1e271c] dark:text-white">Offline document processing</h3>
+                    <p class="text-sm text-[#4a5445] dark:text-slate-300 leading-relaxed">
+                        Protects unpublished corporate records (SEBI PIT Rules). Once the ~1.65 GB AI models download, extraction runs offline on your machine.
+                    </p>
                 </div>
-                <h3 class="text-base font-bold text-[#1f261c] dark:text-white">Runs on Standard Workstations</h3>
-                <p class="text-xs text-[#4a5445] dark:text-slate-300 leading-relaxed">
-                    Pre-built installers target standard x86_64 CPUs with AVX2 support. Optional NVIDIA CUDA GPU acceleration is supported when built from source with CUDA Toolkit.
-                </p>
-            </div>
 
-            <div class="p-6 rounded-xl border border-[#9caf88]/45 dark:border-[#1c4452] bg-[#fcfbf7] dark:bg-[#0f2932] space-y-3 shadow-sm">
-                <div class="w-10 h-10 rounded-lg bg-[#d9541e]/15 text-[#d9541e] dark:bg-[#5FAEBE]/15 dark:text-[#5FAEBE] flex items-center justify-center text-lg">
-                    <i class="fa-solid fa-list-check"></i>
+                <div class="border-t border-[#9caf88]/55 dark:border-[#1c4452] pt-5 space-y-2">
+                    <h3 class="editorial-serif text-lg text-[#1e271c] dark:text-white">Runs on standard workstations</h3>
+                    <p class="text-sm text-[#4a5445] dark:text-slate-300 leading-relaxed">
+                        Pre-built installers target standard x86_64 CPUs with AVX2 support. Optional NVIDIA CUDA acceleration is available when built from source.
+                    </p>
                 </div>
-                <h3 class="text-base font-bold text-[#1f261c] dark:text-white">Mandatory Metrics &amp; Narratives</h3>
-                <p class="text-xs text-[#4a5445] dark:text-slate-300 leading-relaxed">
-                    Fills up both quantitative indicators (Scope 1/2 emissions, energy, water, waste) and qualitative narratives using the exact statutory linguistics from the SEBI BRSR document.
-                </p>
-            </div>
 
-            <div class="p-6 rounded-xl border border-[#9caf88]/45 dark:border-[#1c4452] bg-[#fcfbf7] dark:bg-[#0f2932] space-y-3 shadow-sm">
-                <div class="w-10 h-10 rounded-lg bg-[#9caf88]/25 text-[#37462c] dark:bg-[#5FAEBE]/15 dark:text-[#5FAEBE] flex items-center justify-center text-lg">
-                    <i class="fa-solid fa-scale-balanced"></i>
+                <div class="border-t border-[#9caf88]/55 dark:border-[#1c4452] pt-5 space-y-2">
+                    <h3 class="editorial-serif text-lg text-[#1e271c] dark:text-white">Mandatory metrics and narratives</h3>
+                    <p class="text-sm text-[#4a5445] dark:text-slate-300 leading-relaxed">
+                        Populates both quantitative indicators (Scope 1 and 2 emissions, energy, water, waste) and narrative answers in SEBI BRSR wording.
+                    </p>
                 </div>
-                <h3 class="text-base font-bold text-[#1f261c] dark:text-white">Balance &amp; Variance Checks</h3>
-                <p class="text-xs text-[#4a5445] dark:text-slate-300 leading-relaxed">
-                    Validates that water withdrawal equals consumption plus discharge, and highlights historical legacy waste stock variances.
-                </p>
-            </div>
 
-            <div class="p-6 rounded-xl border border-[#9caf88]/45 dark:border-[#1c4452] bg-[#fcfbf7] dark:bg-[#0f2932] space-y-3 shadow-sm">
-                <div class="w-10 h-10 rounded-lg bg-[#d9541e]/15 text-[#d9541e] dark:bg-[#5FAEBE]/15 dark:text-[#5FAEBE] flex items-center justify-center text-lg">
-                    <i class="fa-solid fa-pen-to-square"></i>
+                <div class="border-t border-[#9caf88]/55 dark:border-[#1c4452] pt-5 space-y-2">
+                    <h3 class="editorial-serif text-lg text-[#1e271c] dark:text-white">Balance and variance checks</h3>
+                    <p class="text-sm text-[#4a5445] dark:text-slate-300 leading-relaxed">
+                        Checks water withdrawal against consumption and discharge, and highlights historical legacy waste stock variances clearly.
+                    </p>
                 </div>
-                <h3 class="text-base font-bold text-[#1f261c] dark:text-white">Manual Fill &amp; Post-AI Updates</h3>
-                <p class="text-xs text-[#4a5445] dark:text-slate-300 leading-relaxed">
-                    Side-by-side review lets you enter missing items manually and refine inferred metrics or narratives, with optional GitHub bug reporting when online.
-                </p>
-            </div>
 
-            <div class="p-6 rounded-xl border border-[#9caf88]/45 dark:border-[#1c4452] bg-[#fcfbf7] dark:bg-[#0f2932] space-y-3 shadow-sm">
-                <div class="w-10 h-10 rounded-lg bg-[#9caf88]/25 text-[#37462c] dark:bg-[#5FAEBE]/15 dark:text-[#5FAEBE] flex items-center justify-center text-lg">
-                    <i class="fa-solid fa-file-export"></i>
+                <div class="border-t border-[#9caf88]/55 dark:border-[#1c4452] pt-5 space-y-2">
+                    <h3 class="editorial-serif text-lg text-[#1e271c] dark:text-white">Manual fill and post-AI edits</h3>
+                    <p class="text-sm text-[#4a5445] dark:text-slate-300 leading-relaxed">
+                        Side-by-side review lets you enter missing items manually and refine inferred fields, with optional GitHub bug reporting when online.
+                    </p>
                 </div>
-                <h3 class="text-base font-bold text-[#1f261c] dark:text-white">Export to HTML &amp; PDF</h3>
-                <p class="text-xs text-[#4a5445] dark:text-slate-300 leading-relaxed">
-                    Lock your verified report to generate a standalone styled HTML document or export an executive PDF for review meetings.
-                </p>
+
+                <div class="border-t border-[#9caf88]/55 dark:border-[#1c4452] pt-5 space-y-2">
+                    <h3 class="editorial-serif text-lg text-[#1e271c] dark:text-white">Standalone HTML and PDF export</h3>
+                    <p class="text-sm text-[#4a5445] dark:text-slate-300 leading-relaxed">
+                        Lock verified drafts to generate standalone HTML documents or executive PDFs ready for review meetings and audit prep.
+                    </p>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Download Section -->
-    <section id="download" class="py-20 bg-[#efece2] dark:bg-[#061217] border-y border-[#9caf88]/45 dark:border-[#1c4452] transition-colors">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
-                <h2 class="text-3xl font-extrabold text-[#1f261c] dark:text-white">Download Carbon Engine</h2>
-                <p class="text-[#4a5445] dark:text-slate-300 text-sm">Free and open-source desktop application for Windows and Linux.</p>
+    <section id="download" class="relative overflow-hidden py-16 sm:py-24 bg-[#efece2] dark:bg-[#0b1e25] border-y border-[#9caf88]/40 dark:border-[#1c4452]" style="isolation: isolate;">
+        <svg aria-hidden="true" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full pointer-events-none select-none">
+            <g fill="none" stroke="var(--ed-contour)" stroke-width="1.2">
+                <path d="M-80 120 C 260 40, 520 260, 860 150 C 1040 95, 1140 160, 1280 110"/>
+                <path d="M-80 190 C 260 110, 520 330, 860 220 C 1040 165, 1140 230, 1280 180"/>
+                <path d="M-80 260 C 260 180, 520 400, 860 290 C 1040 235, 1140 300, 1280 250"/>
+            </g>
+        </svg>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-xl mx-auto text-center mb-12 space-y-2.5">
+                <h2 class="editorial-h2 text-[#1e271c] dark:text-[#f4f3ee]">Download Carbon Engine</h2>
+                <p class="text-[#4a5445] dark:text-slate-300 text-sm">Free and open-source (GPLv3) desktop installers for Windows and Linux.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <!-- Windows Card -->
-                <div class="rounded-2xl border border-[#9caf88]/50 dark:border-[#1c4452] bg-[#fcfbf7] dark:bg-[#0d2229] p-8 flex flex-col justify-between hover:border-[#d9541e] dark:hover:border-[#5FAEBE] transition-colors shadow-sm">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between">
-                            <span class="p-3 rounded-xl bg-[#9caf88]/25 text-[#37462c] dark:bg-[#5FAEBE]/15 dark:text-[#5FAEBE] text-2xl">
-                                <i class="fa-brands fa-windows"></i>
-                            </span>
-                            <span class="text-xs font-mono text-[#37462c] dark:text-[#5FAEBE] bg-[#9caf88]/20 dark:bg-[#5FAEBE]/15 px-2.5 py-1 rounded border border-[#9caf88]/50 dark:border-[#5FAEBE]/30">Open Source</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-[#1f261c] dark:text-white">Windows 10 / 11 (64-bit)</h3>
-                        <p class="text-xs text-[#4a5445] dark:text-slate-300 leading-relaxed">
-                            Standalone desktop installer containing the interactive client, background engine, and system tray companion.
+                <div class="border-t-2 border-[#c2491a] dark:border-[#e8792c] rounded-b-xl border-x border-b border-x-[#9caf88]/35 border-b-[#9caf88]/40 dark:border-x-[#1c4452] dark:border-b-[#1c4452] bg-[#fcfbf7]/90 dark:bg-[#0f2932]/90 p-7 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div class="space-y-3">
+                        <p class="text-xs text-[#596453] dark:text-[#f2be97] flex items-center gap-2">
+                            <i class="fa-brands fa-windows" aria-hidden="true"></i> Windows installer
                         </p>
-                        <div class="space-y-1.5 text-xs text-[#646f5e] dark:text-slate-400 font-mono pt-2">
-                            <div>• Package: <code>CarbonESG-*-Windows-x64.exe</code></div>
-                            <div>• Requirements: 64-bit Windows 10/11, AVX2 support</div>
+                        <h3 class="editorial-serif text-xl text-[#1e271c] dark:text-white">Windows 10 / 11 (64-bit)</h3>
+                        <p class="text-sm text-[#4a5445] dark:text-slate-300 leading-relaxed">
+                            Standalone installer containing the interactive client, background engine, and system tray companion.
+                        </p>
+                        <div class="space-y-1 text-xs text-[#596453] dark:text-slate-400 font-mono pt-1">
+                            <div>CarbonESG-*-Windows-x64.exe</div>
+                            <div>64-bit Windows 10/11, AVX2 CPU</div>
                         </div>
                     </div>
-
-                    <div class="pt-6 border-t border-[#9caf88]/35 dark:border-[#1c4452] mt-6">
-                        <a href="https://github.com/carbonservices/carbon-engine/releases/latest" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-[#d9541e] hover:bg-[#bf4616] text-white dark:bg-[#f97316] dark:hover:bg-[#fb923c] dark:text-[#09181e] font-bold text-sm transition-all shadow-md shadow-[#d9541e]/20 dark:shadow-[#f97316]/25">
-                            <i class="fa-solid fa-download"></i> Download for Windows (.exe)
-                        </a>
-                    </div>
+                    <a href="https://github.com/carbonservices/carbon-engine/releases/latest" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-[#c2491a] hover:bg-[#a63d14] text-white dark:bg-[#e8792c] dark:hover:bg-[#f2914b] dark:text-[#09181e] font-semibold text-sm">
+                        <i class="fa-solid fa-download text-xs" aria-hidden="true"></i> Download for Windows (.exe)
+                    </a>
                 </div>
 
-                <!-- Linux Card -->
-                <div class="rounded-2xl border border-[#9caf88]/50 dark:border-[#1c4452] bg-[#fcfbf7] dark:bg-[#0d2229] p-8 flex flex-col justify-between hover:border-[#d9541e] dark:hover:border-[#5FAEBE] transition-colors shadow-sm">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between">
-                            <span class="p-3 rounded-xl bg-[#d9541e]/15 text-[#d9541e] dark:bg-amber-500/15 dark:text-amber-500 text-2xl">
-                                <i class="fa-brands fa-linux"></i>
-                            </span>
-                            <span class="text-xs font-mono text-[#37462c] dark:text-[#5FAEBE] bg-[#9caf88]/20 dark:bg-[#5FAEBE]/15 px-2.5 py-1 rounded border border-[#9caf88]/50 dark:border-[#5FAEBE]/30">Open Source</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-[#1f261c] dark:text-white">Linux Debian / Ubuntu (x86_64)</h3>
-                        <p class="text-xs text-[#4a5445] dark:text-slate-300 leading-relaxed">
-                            Debian package with background service management for automated local processing.
+                <div class="border-t-2 border-[#7f9668] dark:border-[#5FAEBE] rounded-b-xl border-x border-b border-x-[#9caf88]/35 border-b-[#9caf88]/40 dark:border-x-[#1c4452] dark:border-b-[#1c4452] bg-[#fcfbf7]/90 dark:bg-[#0f2932]/90 p-7 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div class="space-y-3">
+                        <p class="text-xs text-[#596453] dark:text-[#9cd2dc] flex items-center gap-2">
+                            <i class="fa-brands fa-linux" aria-hidden="true"></i> Linux package
                         </p>
-                        <div class="space-y-1.5 text-xs text-[#646f5e] dark:text-slate-400 font-mono pt-2">
-                            <div>• Package: <code>CarbonESG-*-Linux-x64-*.deb</code></div>
-                            <div>• Requirements: Debian / Ubuntu x86_64 (libtesseract5, bundled Qt 6)</div>
+                        <h3 class="editorial-serif text-xl text-[#1e271c] dark:text-white">Debian / Ubuntu (x86_64)</h3>
+                        <p class="text-sm text-[#4a5445] dark:text-slate-300 leading-relaxed">
+                            Debian package with background service management for automated local document processing.
+                        </p>
+                        <div class="space-y-1 text-xs text-[#596453] dark:text-slate-400 font-mono pt-1">
+                            <div>CarbonESG-*-Linux-x64-*.deb</div>
+                            <div>Debian / Ubuntu x86_64 (libtesseract5, Qt 6)</div>
                         </div>
                     </div>
-
-                    <div class="pt-6 border-t border-[#9caf88]/35 dark:border-[#1c4452] mt-6">
-                        <a href="https://github.com/carbonservices/carbon-engine/releases/latest" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-[#9caf88]/25 hover:bg-[#9caf88]/40 dark:bg-[#0f2932] dark:hover:bg-[#143642] text-[#1f261c] dark:text-white font-bold text-sm border border-[#9caf88]/60 dark:border-[#1c4452] transition-colors">
-                            <i class="fa-solid fa-download text-[#d9541e] dark:text-[#5FAEBE]"></i> Download for Linux (.deb)
-                        </a>
-                    </div>
+                    <a href="https://github.com/carbonservices/carbon-engine/releases/latest" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-[#f7f5ef] hover:bg-[#e8e3d3] dark:bg-[#09181e] dark:hover:bg-[#143642] text-[#1e271c] dark:text-[#cfe9ee] font-semibold text-sm border border-[#7f9668]/60 dark:border-[#5FAEBE]/40">
+                        <i class="fa-solid fa-download text-xs text-[#4e5f3e] dark:text-[#5FAEBE]" aria-hidden="true"></i> Download for Linux (.deb)
+                    </a>
                 </div>
             </div>
 
-            <div class="text-center mt-10 text-xs text-[#646f5e] dark:text-slate-400">
-                <span>Looking for source code or previous versions? </span>
-                <a href="https://github.com/carbonservices/carbon-engine" target="_blank" rel="noopener noreferrer" class="text-[#d9541e] dark:text-[#5FAEBE] hover:underline font-semibold">
-                    View on GitHub <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                </a>
-            </div>
+            <p class="text-center mt-8 text-xs text-[#596453] dark:text-slate-400">
+                Source code and earlier releases on
+                <a href="https://github.com/carbonservices/carbon-engine" target="_blank" rel="noopener noreferrer" class="text-[#c2491a] dark:text-[#7bc0cd] underline underline-offset-4">GitHub</a>.
+            </p>
         </div>
     </section>
 
-    <!-- System Requirements & Specs Table -->
-    <section class="py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl font-bold text-[#1f261c] dark:text-white text-center mb-8">Hardware &amp; System Requirements</h2>
-        <div class="overflow-x-auto rounded-xl border border-[#9caf88]/50 dark:border-[#1c4452] bg-[#fcfbf7] dark:bg-[#0f2932] shadow-sm">
-            <table class="w-full text-left text-xs border-collapse">
+    <!-- System Requirements (Clean Ledger Table) -->
+    <section class="py-16 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="editorial-h2 text-[#1e271c] dark:text-[#f4f3ee] mb-8">Hardware and system requirements</h2>
+        <div class="overflow-x-auto border-y border-[#9caf88]/55 dark:border-[#1c4452]">
+            <table class="w-full text-left text-sm border-collapse">
                 <thead>
-                    <tr class="border-b border-[#9caf88]/45 dark:border-[#1c4452] bg-[#efece2] dark:bg-[#0d2229] text-[#1f261c] dark:text-slate-200">
-                        <th class="p-4 font-semibold">Component</th>
-                        <th class="p-4 font-semibold">Minimum Specification</th>
-                        <th class="p-4 font-semibold text-[#d9541e] dark:text-[#5FAEBE]">Recommended Specification</th>
+                    <tr class="border-b border-[#9caf88]/55 dark:border-[#1c4452] text-[#1e271c] dark:text-slate-100">
+                        <th class="py-4 pr-6 font-semibold">Component</th>
+                        <th class="py-4 px-6 font-semibold text-[#596453] dark:text-slate-400">Minimum</th>
+                        <th class="py-4 pl-6 font-semibold text-[#37462c] dark:text-[#7bc0cd]">Recommended</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-[#9caf88]/35 dark:divide-[#1c4452] text-[#4a5445] dark:text-slate-300">
+                <tbody class="divide-y divide-[#9caf88]/30 dark:divide-[#1c4452]/80 text-[#384233] dark:text-slate-300">
                     <tr>
-                        <td class="p-4 font-medium text-[#1f261c] dark:text-white">Processor (CPU)</td>
-                        <td class="p-4">x86_64 CPU with AVX2 support (Intel 4th Gen+ / AMD Zen 1+)</td>
-                        <td class="p-4 text-[#1f261c] dark:text-white">8+ cores with AVX2/AVX-512 (Intel Core i7/i9 or AMD Ryzen 7/9)</td>
+                        <td class="py-4 pr-6 font-medium text-[#1e271c] dark:text-white">Processor (CPU)</td>
+                        <td class="py-4 px-6">x86_64 with AVX2 (Intel 4th Gen+ / AMD Zen 1+)</td>
+                        <td class="py-4 pl-6">8+ cores with AVX2/AVX-512 (Core i7/i9 or Ryzen 7/9)</td>
                     </tr>
                     <tr>
-                        <td class="p-4 font-medium text-[#1f261c] dark:text-white">System Memory (RAM)</td>
-                        <td class="p-4">8 GB RAM for installer builds (16 GB for source builds; runs Gemma 2 2B)</td>
-                        <td class="p-4 text-[#1f261c] dark:text-white">16 GB to 32 GB+ RAM (recommended for 300+ page reports)</td>
+                        <td class="py-4 pr-6 font-medium text-[#1e271c] dark:text-white">Memory (RAM)</td>
+                        <td class="py-4 px-6">8 GB for installers (16 GB for source builds)</td>
+                        <td class="py-4 pl-6">16 GB to 32 GB+ for 300+ page reports</td>
                     </tr>
                     <tr>
-                        <td class="p-4 font-medium text-[#1f261c] dark:text-white">Graphics Acceleration (GPU)</td>
-                        <td class="p-4">CPU-only inference (default in pre-built installers)</td>
-                        <td class="p-4 text-[#1f261c] dark:text-white">Optional NVIDIA GPU with 8 GB+ VRAM when compiled with CUDA</td>
+                        <td class="py-4 pr-6 font-medium text-[#1e271c] dark:text-white">Graphics (GPU)</td>
+                        <td class="py-4 px-6">CPU-only inference (default installer)</td>
+                        <td class="py-4 pl-6">Optional NVIDIA GPU (8 GB+ VRAM, CUDA source build)</td>
                     </tr>
                     <tr>
-                        <td class="p-4 font-medium text-[#1f261c] dark:text-white">Storage Space</td>
-                        <td class="p-4">10 GB free space (~1.65 GB for AI models + engine runtime)</td>
-                        <td class="p-4 text-[#1f261c] dark:text-white">SSD with 20 GB+ free space</td>
+                        <td class="py-4 pr-6 font-medium text-[#1e271c] dark:text-white">Storage</td>
+                        <td class="py-4 px-6">10 GB free (~1.65 GB models + runtime)</td>
+                        <td class="py-4 pl-6">SSD with 20 GB+ free space</td>
                     </tr>
                 </tbody>
             </table>

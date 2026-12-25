@@ -1,96 +1,122 @@
 const { renderLayout } = require('../components/layout');
+const {
+    SITE_URL,
+    ARTICLE_IMAGES,
+    RESEARCH_ORG_SCHEMA,
+    GOOGLE_FAVORITES_SCRIPT_TAG,
+    escapeHtml
+} = require('../lib/site-constants');
+const {
+    renderGoogleFavoritesWidget,
+    renderResearchDisclaimer
+} = require('../components/research-blocks');
 
 function renderBlogIndexPage(posts = []) {
     const breadcrumbs = [
-        { name: "Home", url: "https://carbonesg.online/" },
-        { name: "Blog & Insights", url: "https://carbonesg.online/blog" }
+        { name: 'Home', url: `${SITE_URL}/` },
+        { name: 'Carbon ESG Research', url: `${SITE_URL}/blog` }
     ];
 
     const schema = [
+        RESEARCH_ORG_SCHEMA,
         {
-            "@type": "CollectionPage",
-            "name": "Statutory ESG & BRSR Insights | Carbon ESG Blog",
-            "url": "https://carbonesg.online/blog",
-            "description": "Guides, regulatory analysis, and worked case studies on SEBI BRSR Core, GRI Standards, GHG Protocol accounting, and on-device AI extraction.",
-            "publisher": { "@id": "https://carbonesg.online/#organization" },
-            "mainEntity": {
-                "@type": "ItemList",
-                "itemListElement": posts.map((post, idx) => ({
-                    "@type": "ListItem",
-                    "position": idx + 1,
-                    "url": `https://carbonesg.online/blog/${post.slug}`,
-                    "name": post.title
+            '@type': 'CollectionPage',
+            name: 'Carbon ESG Research | Independent Climate Policy & Reporting Analysis',
+            url: `${SITE_URL}/blog`,
+            description: 'Independent research, data analysis, regulatory briefs, and worked case studies from Carbon ESG Research on SEBI BRSR Core, GRI Standards, GHG accounting, COP31, and industrial decarbonization.',
+            publisher: { '@id': `${SITE_URL}/blog#research` },
+            mainEntity: {
+                '@type': 'ItemList',
+                itemListElement: posts.map((post, idx) => ({
+                    '@type': 'ListItem',
+                    position: idx + 1,
+                    url: `${SITE_URL}/blog/${post.slug}`,
+                    name: post.title
                 }))
             }
         }
     ];
 
     const content = `
-    <!-- Header -->
-    <section class="py-16 border-b border-[#9caf88]/45 dark:border-[#1c4452] bg-gradient-to-b from-[#9caf88]/25 via-[#f7f5ef] to-[#f7f5ef] dark:from-[#0d2229] dark:via-[#09181e] dark:to-[#09181e] transition-colors">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl space-y-4">
-                <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#9caf88]/25 text-[#37462c] border border-[#9caf88]/60 dark:bg-[#5FAEBE]/15 dark:text-[#5FAEBE] dark:border-[#5FAEBE]/30 inline-flex items-center gap-1.5">
-                    <i class="fa-solid fa-book-open text-[#d9541e] dark:text-[#5FAEBE]"></i> Knowledge Base &amp; Regulatory Guides
-                </span>
-                <h1 class="text-4xl font-extrabold text-[#1f261c] dark:text-white tracking-tight">Statutory ESG &amp; Carbon Accounting Insights</h1>
-                <p class="text-[#4a5445] dark:text-slate-300 text-base leading-relaxed">
-                    Formula-driven guides and worked case studies on SEBI BRSR Core, GHG Protocol Scope 1-3 accounting, local AI extraction workflows, and corporate sustainability reporting.
+    <!-- Editorial Header with Blended Panorama -->
+    <section class="relative overflow-hidden py-16 sm:py-20 border-b border-[#9caf88]/40 dark:border-[#1c4452] bg-[#f7f5ef] dark:bg-[#09181e]" style="isolation: isolate;">
+        <img
+            src="/assets/blog/cop31/asia-atlas-panorama.jpg"
+            alt=""
+            aria-hidden="true"
+            class="absolute inset-0 w-full h-full object-cover object-center opacity-35 dark:opacity-20 pointer-events-none select-none"
+        >
+        <div class="editorial-hero-scrim absolute inset-0 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-2xl space-y-4">
+                <p class="text-xs font-medium tracking-wide text-[#4e5f3e] dark:text-[#7bc0cd]">An independent research outlet of Carbon ESG</p>
+                <h1 class="editorial-h1 text-[#1e271c] dark:text-[#f4f3ee]">Carbon ESG Research</h1>
+                <p class="editorial-prose text-[#384233] dark:text-slate-200 text-base">
+                    Independent data analysis, regulatory briefs, and worked case studies examining climate policy, industrial decarbonization, SEBI BRSR Core, GRI Standards, and emissions accounting across India and Asia. Every piece draws from primary filings, public datasets, and cited official documents.
                 </p>
+                <div class="pt-1">
+                    ${renderGoogleFavoritesWidget('Add Carbon ESG Research as a preferred source on Google')}
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Articles Grid -->
     <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
-            ${posts.map(post => `
-            <article class="rounded-2xl border border-[#9caf88]/45 dark:border-[#1c4452] bg-[#fcfbf7] dark:bg-[#0f2932] p-8 flex flex-col justify-between hover:border-[#d9541e] dark:hover:border-[#5FAEBE] transition-all hover:shadow-xl hover:shadow-[#9caf88]/15 dark:hover:shadow-[#5FAEBE]/5 shadow-sm group">
-                <div class="space-y-4">
-                    <div class="flex items-center justify-between text-xs text-[#646f5e] dark:text-slate-400">
-                        <span class="text-[#37462c] dark:text-[#5FAEBE] font-semibold bg-[#9caf88]/20 dark:bg-[#5FAEBE]/15 px-2.5 py-1 rounded border border-[#9caf88]/50 dark:border-[#5FAEBE]/30">
-                            ${post.category || 'Regulatory Guide'}
-                        </span>
-                        <span><i class="fa-regular fa-clock mr-1"></i> ${post.readTime || '8 min read'}</span>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+            ${posts.map((post) => {
+                const coverImg = ARTICLE_IMAGES[post.slug] || '';
+                const safeSlug = encodeURIComponent(post.slug);
+                const safeTitle = escapeHtml(post.title);
+                const safeDesc = escapeHtml(post.description);
+                return `
+            <article class="rounded-xl overflow-hidden border border-[#9caf88]/40 dark:border-[#1c4452] bg-[#fcfbf7] dark:bg-[#0f2932] flex flex-col justify-between">
+                <div>
+                    ${coverImg ? `
+                    <a href="/blog/${safeSlug}" class="block aspect-[16/9] overflow-hidden bg-[#efece2] dark:bg-[#09181e]">
+                        <img src="${coverImg}" alt="${safeTitle}" loading="lazy" class="w-full h-full object-cover">
+                    </a>
+                    ` : ''}
+                    <div class="p-7 sm:p-8 space-y-3.5">
+                        <p class="text-xs text-[#596453] dark:text-slate-400">
+                            ${escapeHtml(post.category || 'Regulatory Guide')} &middot; ${escapeHtml(post.readTime || '8 min read')}
+                        </p>
+                        <h2 class="editorial-serif text-2xl text-[#1e271c] dark:text-white leading-snug hover:text-[#c2491a] dark:hover:text-[#7bc0cd]">
+                            <a href="/blog/${safeSlug}">${safeTitle}</a>
+                        </h2>
+                        <p class="editorial-prose text-[#4a5445] dark:text-slate-300 text-sm">${safeDesc}</p>
                     </div>
-
-                    <h2 class="text-2xl font-bold text-[#1f261c] dark:text-white group-hover:text-[#d9541e] dark:group-hover:text-[#5FAEBE] transition-colors leading-snug">
-                        <a href="/blog/${post.slug}">${post.title}</a>
-                    </h2>
-
-                    <p class="text-[#4a5445] dark:text-slate-300 text-sm leading-relaxed">
-                        ${post.description}
-                    </p>
                 </div>
 
-                <div class="pt-6 border-t border-[#9caf88]/40 dark:border-[#1c4452] mt-6 flex items-center justify-between text-xs text-[#646f5e] dark:text-slate-400">
-                    <div class="flex items-center gap-2">
-                        <div class="w-6 h-6 rounded-full bg-[#f7f5ef] dark:bg-[#09181e] border border-[#9caf88]/50 dark:border-[#1c4452] flex items-center justify-center text-[10px] text-[#4e5f3e] dark:text-[#5FAEBE]">
-                            <i class="fa-solid fa-feather"></i>
-                        </div>
-                        <span class="text-[#283124] dark:text-slate-300">${post.author || 'Biswajit Roy'}</span>
-                        <span class="text-[#9caf88]">•</span>
-                        <span>${post.publishDate}</span>
-                    </div>
-                    <a href="/blog/${post.slug}" class="font-bold text-[#d9541e] dark:text-[#5FAEBE] hover:underline flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
-                        Read Article <i class="fa-solid fa-arrow-right"></i>
+                <div class="px-7 sm:px-8 pb-6 pt-4 border-t border-[#9caf88]/30 dark:border-[#1c4452]/80 flex items-center justify-between text-xs text-[#596453] dark:text-slate-400">
+                    <span>${escapeHtml(post.author || 'Biswajit Roy')} &middot; ${escapeHtml(post.publishDate)}</span>
+                    <a href="/blog/${safeSlug}" class="font-medium text-[#c2491a] dark:text-[#7bc0cd] underline underline-offset-4 decoration-current/40 hover:decoration-current">
+                        Read article
                     </a>
                 </div>
-            </article>
-            `).join('')}
+            </article>`;
+            }).join('')}
         </div>
     </section>
 
-    <!-- Call to Action Banner -->
-    <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="rounded-2xl border border-[#9caf88]/55 dark:border-[#1c4452] bg-gradient-to-r from-[#9caf88]/20 via-[#fcfbf7] to-[#9caf88]/20 dark:from-[#0d2229] dark:via-[#0f2932] dark:to-[#0d2229] p-8 sm:p-12 flex flex-col md:flex-row justify-between items-center gap-8 shadow-sm dark:shadow-xl">
-            <div class="space-y-3 max-w-xl text-center md:text-left">
-                <h2 class="text-2xl font-bold text-[#1f261c] dark:text-white">Need ESG Advisory or Custom Implementation?</h2>
-                <p class="text-[#4a5445] dark:text-slate-300 text-sm">
-                    Schedule a meeting with our ESG and engineering team to discuss BRSR Core or GRI reporting advisory, custom emission factor workflows, or deploying Carbon Engine across your organization. Independent statutory audit verification remains separate.
+    <!-- Standard Research Disclaimer -->
+    <section class="py-10 border-t border-[#9caf88]/40 dark:border-[#1c4452] bg-[#f7f5ef] dark:bg-[#09181e]" aria-label="Research disclaimer">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            ${renderResearchDisclaimer()}
+        </div>
+    </section>
+
+    <!-- Quiet Advisory Note -->
+    <section class="py-16 border-t border-[#9caf88]/40 dark:border-[#1c4452] bg-[#efece2] dark:bg-[#0b1e25]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+            <div class="space-y-2 max-w-xl">
+                <h2 class="editorial-h2 text-[#1e271c] dark:text-[#f4f3ee]">Questions about a filing or workflow?</h2>
+                <p class="editorial-prose text-[#4a5445] dark:text-slate-300 text-sm">
+                    Schedule time with our ESG and engineering team to discuss BRSR Core or GRI reporting, custom emission factors, or running Carbon Engine locally. Independent statutory verification remains separate.
                 </p>
             </div>
-            <a href="/contact" class="px-6 py-3.5 rounded-xl bg-[#d9541e] hover:bg-[#bf4616] text-white dark:bg-[#f97316] dark:hover:bg-[#fb923c] dark:text-[#09181e] font-bold text-sm transition-all whitespace-nowrap shadow-lg shadow-[#d9541e]/20 dark:shadow-[#f97316]/25">
+            <a href="/contact" class="px-6 py-3 rounded-lg bg-[#c2491a] hover:bg-[#a63d14] text-white dark:bg-[#e8792c] dark:hover:bg-[#f2914b] dark:text-[#09181e] font-semibold text-sm whitespace-nowrap">
                 Schedule a Meeting
             </a>
         </div>
@@ -98,11 +124,12 @@ function renderBlogIndexPage(posts = []) {
     `;
 
     return renderLayout({
-        title: 'Statutory ESG & BRSR Insights | Carbon ESG Blog',
-        description: 'Read guides, case studies, and compliance analysis on SEBI BRSR Core, Scope 1-3 GHG calculations, GRI Standards, and local AI architectures.',
-        keywords: 'BRSR Core guides, GRI case studies, Scope 1 2 3 GHG calculation, SEBI BRSR compliance, on-device ESG AI, India grid EHV transmission losses',
-        canonical: 'https://carbonesg.online/blog',
+        title: 'Carbon ESG Research | Independent Climate Policy & Reporting Analysis',
+        description: 'Carbon ESG Research is the independent research outlet of Carbon ESG, publishing primary-source analysis, regulatory briefs, and worked case studies on SEBI BRSR Core, GRI Standards, COP31, and industrial decarbonization.',
+        keywords: 'Carbon ESG Research, independent climate research India, ESG data analysis, SEBI BRSR Core case studies, GRI Standards research, COP31 India Asia analysis, industrial decarbonization India, GHG accounting research',
+        canonical: `${SITE_URL}/blog`,
         activeNav: 'blog',
+        extraHead: GOOGLE_FAVORITES_SCRIPT_TAG,
         breadcrumbs,
         schema,
         content

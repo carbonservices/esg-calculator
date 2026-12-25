@@ -17,16 +17,12 @@ Maintaining separate reporting workstreams for GRI and BRSR is inefficient, cost
 
 In this guide, we map the key intersections between GRI Standards, Topic Standards, and SEBI BRSR Core principles, providing a unified framework for dual-compliant reporting.
 
----
-
 ## 1. Structural Comparison: GRI vs. BRSR
 
 While both frameworks aim to increase corporate transparency, their core objectives and target audiences differ:
 
 * **GRI Standards:** Built on the principle of **Impact Materiality**. It measures an organization's outward impact on the economy, environment, and people for a wide multi-stakeholder audience (civil society, employees, investors, communities).
 * **SEBI BRSR Core:** Standardizes quantitative Key Performance Indicators (KPIs) rooted in India's National Guidelines on Responsible Business Conduct (NGRBC) for regulatory disclosure and independent assurance or assessment.
-
----
 
 ## 2. Key Mapping Intersections
 
@@ -42,8 +38,6 @@ The following table details how SEBI BRSR Core KPIs correlate directly with stan
 | **Gender Diversity & Pay Parity** | Principle 5 (Essential 1 & 2) | **GRI 405: Diversity & Equal Opportunity**<br>• 405-1 (Diversity of governance bodies)<br>• 405-2 (Ratio of basic salary of women to men) | Percentage of female representation across board of directors, key managerial personnel (KMP), and wage equality ratios. |
 | **Supplier & MSME Fairness** | Principle 8 (Essential 4 & 5) | **GRI 204: Procurement Practices**<br>• 204-1 (Proportion of spending on local suppliers) | Procurement spend with MSMEs, average payment turnaround days, and value chain engagement. |
 
----
-
 ## 3. Navigating Differences & Omission Rules
 
 When synthesizing GRI and BRSR disclosures, teams must address three primary discrepancies:
@@ -57,8 +51,6 @@ GRI reporting boundaries typically encompass all global subsidiaries, joint vent
 ### 3. Sector-Specific Standards (GRI 14 Mining, GRI 11 Oil & Gas)
 GRI has rolled out sector-specific standards that mandate granular disclosures for heavy industries. When reporting under BRSR, companies should leverage their sector-specific GRI data to fulfill the Leadership indicators in BRSR Section C.
 
----
-
 ## 4. How to Automate Dual-Reporting
 
 Managing these complex correlations manually leads to version sprawl and audit findings. 
@@ -67,8 +59,6 @@ Our **[Carbon ESG Calculator](https://carbonesg.online/calculator/)** features a
 - Switch cleanly between **BRSR Core** and **GRI Standards** modes.
 - Enter unified operational data (megawatt-hours, fuel consumed, payroll counts) once, and let the engine populate both BRSR Core attributes and GRI indicator tables simultaneously.
 - Verify your readiness against the **GRI 1 Nine Quality Gates** and export a standardized **GRI Content Index** in Markdown and PDF formats.
-
----
 
 ## Summary
 

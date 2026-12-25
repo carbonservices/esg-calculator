@@ -21,8 +21,6 @@ In this case study, we turn **Tata Steel Limited's FY 2025-26 Business Responsib
 >
 > *Note: This is a worked example demonstrating calculator arithmetic and boundary discipline, not a formal assurance opinion. In the source report, Price Waterhouse & Co Chartered Accountants LLP performed reasonable assurance over specified FY 2025-26 standalone BRSR Core indicators.*
 
----
-
 ## 1. How to Load the Case in the Calculator
 
 1. Open the **[Carbon ESG Calculator](/calculator)**, choose **Go to workspace**, and select **BRSR**.
@@ -32,8 +30,6 @@ In this case study, we turn **Tata Steel Limited's FY 2025-26 Business Responsib
 5. Explore the calculation tabs, then return to **Global Dashboard** and select **Run Validation**.
 
 *Note: Importing creates a clean, dedicated workspace in your browser without overwriting your existing data.*
-
----
 
 ## 2. Why the Standalone Boundary is Used
 
@@ -46,8 +42,6 @@ Our workspace consistently uses the **FY 2025-26 Standalone** column because tha
 The shared operational revenue denominator is the reported standalone total revenue of **₹1,39,720.22 crore** (printed p. 142 / PDF p. 6):
 
 $$\text{Revenue} = ₹1,39,720.22 \text{ crore} \times ₹10,000,000 \text{ per crore} = ₹1,397,202,200,000$$
-
----
 
 ## 3. Greenhouse Gas (GHG) Footprint
 
@@ -69,8 +63,6 @@ Scaling this value by one million for the dashboard comparison chart:
 $$0.0000493844 \times 1,000,000 = 49.3844 \text{ tCO}_2\text{e}/₹\text{ million}$$
 
 In the report's units, this corresponds to **0.000493844 million tCO2e / ₹ crore**, which rounds exactly to the published **0.0005**.
-
----
 
 ## 4. Water Footprint & Mass-Balance Reconciliation
 
@@ -96,8 +88,6 @@ $$\text{Water Intensity} = \frac{99,055,000}{₹1,397,202,200,000} = 0.000070895
 
 This rounds to the published figure of **0.000071 kL/₹**. The reported withdrawal, discharge, and consumption share one boundary and unit, confirming complete mathematical reconciliation.
 
----
-
 ## 5. Energy Footprint & Renewable Share
 
 * **Source:** Principle 6, Essential Indicator 1 (printed p. 181 / PDF p. 45). The case uses the secondary-energy figures:
@@ -114,8 +104,6 @@ $$\text{Renewable Share} = \frac{1,510,000}{623,810,000} \times 100 = 0.24206\% 
 $$\text{Energy Intensity} = \frac{623,810,000 \text{ GJ}}{₹1,397,202,200,000} = 0.000446471 \text{ GJ}/₹ = 446.471 \text{ GJ}/₹\text{ million}$$
 
 In report units: **0.00446471 PJ / ₹ crore**, rounding precisely to published **0.0045**.
-
----
 
 ## 6. Waste Management: Surfacing Legacy Stock
 
@@ -134,8 +122,6 @@ $$18,842,244 + 21,909 - 18,782,249 = 81,904 \text{ tonnes above current-year gen
 The report clarifies that legacy slag and tailings stock from prior financial years were processed during FY 2025-26. 
 
 The Carbon ESG Calculator **intentionally flags both the recovery percentage and period-flow reconciliation** with an alert. A proper reporting workflow should never artificially manipulate recovery numbers to force a mathematical zero balance; instead, it should document an opening-stock bridge while preserving reported facts.
-
----
 
 ## 7. Employee Well-being, Safety & Gender Diversity
 
@@ -156,8 +142,6 @@ The Carbon ESG Calculator **intentionally flags both the recovery percentage and
 * **Gross wages paid to females:** Disclosed as **7%** of total wages.
 * **POSH Complaints:** **33** complaints filed.
 * The JSON models this with a ratio-equivalent pair `7 / 100`, fully flagged in the `ratioEquivalentInputs` block.
-
----
 
 ## 8. Summary of Calculator Dashboard Outputs
 
@@ -181,8 +165,6 @@ After loading [`TATA_STEEL_2025-26_BRSR_PROJECT.json`](/case-studies/TATA_STEEL_
 | **Related-Party Purchases** | 39.00% | Exact |
 
 Selecting **Run Validation** flags only the documented legacy-stock waste balance exception; every other calculation resolves cleanly.
-
----
 
 ## Conclusion & Practical Takeaways
 

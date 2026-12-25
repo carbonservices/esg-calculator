@@ -31,6 +31,7 @@ test('Netlify output contains only browser application assets', () => {
         'js/calculations.js',
         'js/gri.js',
         'js/project-data.js',
+        'js/blog-tts.js',
         'logo.png',
         'logo-lg.png'
     ];
@@ -78,6 +79,10 @@ test('Netlify output contains only browser application assets', () => {
     assert.match(notFoundHtml, /content="noindex, follow"/);
     assert.equal((blogPostHtml.match(/<h1[\s>]/g) || []).length, 1);
     assert.equal((ehvPostHtml.match(/<h1[\s>]/g) || []).length, 1);
+    assert.match(blogPostHtml, /id="blog-tts-player"/);
+    assert.match(blogPostHtml, /id="blog-article-content"/);
+    assert.match(blogPostHtml, /src="\/js\/blog-tts\.js(?:\?v=[a-f0-9]+)?"/);
+    assert.match(ehvPostHtml, /id="blog-tts-player"/);
     assert.match(blogPostHtml, /property="og:type" content="article"/);
     assert.match(blogPostHtml, /property="article:published_time"/);
     assert.match(blogIndexHtml, /"@type":\s*"CollectionPage"/);

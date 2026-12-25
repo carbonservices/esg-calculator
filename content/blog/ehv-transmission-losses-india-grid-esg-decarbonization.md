@@ -15,8 +15,6 @@ In their engineering study, *"Design considerations and performance evaluation o
 
 This article unpacks their engineering benchmarks and translates them into practical lessons for sustainability teams, ESG consultants, and industrial Open Access power buyers.
 
----
-
 ## 1. The Structural Challenge: Generation Geography vs. Load Centres
 
 Kishore and Singal highlight a structural imbalance in India's power sector: referencing Central Electricity Authority (CEA) 2014 data, India had 2,49,488 MW of installed capacity (63% thermal, 25% hydro, 3% nuclear, and 9% renewables) facing roughly a 10% peak demand shortfall (1,29,815 MW met against 1,35,918 MW peak demand). Because environmental and fuel-supply constraints force large generating stations to sit near primary resources rather than demand centres, bulk power must travel hundreds of kilometres across varied terrain and weather zones.
@@ -30,8 +28,6 @@ flowchart TD
     SUB -->|"EHV 66 kV+ Direct Feed"| IND_EHV["Heavy Industrial Load (Avoids HT Wheeling Loss)"]
     SUB -->|"HT 33 / 22 / 11 kV Distribution"| IND_HT["HT Commercial or Industrial Meter (Scope 2 + Scope 3 Cat. 3)"]
 ```
-
----
 
 ## 2. Physics of Line Loadability and Resistive Losses
 
@@ -60,8 +56,6 @@ Where $R_{20}$ is the per-sub-conductor resistance at $20^\circ\text{C}$, $T$ is
 
 In real-world operation, elevated conductor temperature $T$ (often rising from $20^\circ\text{C}$ datasheet ratings up to $75^\circ\text{C}$ under heavy loading), sub-optimal power factor ($\text{pf} < 1.0$), single-circuit corridors, and higher-resistance conductors sharply amplify active losses. Bundling four low-resistance ACSR Bersimis sub-conductors (0.0424 $\Omega/\text{km}$ at $20^\circ\text{C}$ vs. 0.056 $\Omega/\text{km}$ for Moose and 0.069 $\Omega/\text{km}$ for Zebra) and elevating line voltage to **765 kV** lowers both current squared and effective phase resistance simultaneously.
 
----
-
 ## 3. Quantitative Benchmarks: 220 kV vs. 400 kV vs. 765 kV
 
 Kishore and Singal evaluate a 765 kV single-circuit delta tower configuration (18 m phase-to-phase GMD, 64 m Right-of-Way, 4.19% voltage regulation, 291.42 kW/km/ph corona loss, and 45 MW/m transmission efficiency) across power transfers from **500 MW to 2,500 MW** and distances from **80 km to 480 km**:
@@ -84,8 +78,6 @@ Kishore and Singal evaluate a 765 kV single-circuit delta tower configuration (1
 3. **Right-of-Way (RoW) Breakaway Point:** Below 1,000 MW and 240 km, a 400 kV single circuit (52 m RoW) uses slightly less land than a 765 kV corridor (64 m RoW). The breakaway threshold favouring 765 kV occurs at **1,000 MW over 240 km**, where the 400/765 kV RoW ratio reaches **1.6** (6,168 acres for 400 kV vs. 3,798 acres for 765 kV).
 4. **60% Lower Capital Cost for Bulk Evacuation:** Using CERC benchmarked plain-terrain costs (excluding RoW) of **INR 5 million/km** (400 kV) and **INR 11.8 million/km** (765 kV), one 765 kV line costs **60% less** than the four 400 kV lines required to carry equivalent power.
 5. **Higher Outage Resilience:** Thanks to wider 18 m phase spacing and single-phase tripping capability, 765 kV delta configurations exhibit **40% fewer momentary outages**, **30% fewer normal circuit outages**, and **27% faster sustained outage repair times** than 400 kV lines.
-
----
 
 ## 4. What Grid Losses Mean for ESG Reporting & Renewable Open Access
 
@@ -112,8 +104,6 @@ However, under state regulatory tariff frameworks:
 
 Infrastructure delays cost emissions and money alike. Kishore and Singal note that **Techno-Economical Clearance (TEC)**, **RoW clearance**, and especially **Forest Clearance** dictate project timelines, while warning against two capital traps: **overinvestment** (stranding full 765 kV capacity) and **underinvestment** (running constrained lines with zero load-growth margin and high thermal losses). High-capacity corridors (3.2x less acreage at 2,000 MW/480 km) minimize habitat fragmentation and forest diversion risks, aligning transmission planning with **GRI 304 (Biodiversity)** and **BRSR Principle 6** land-impact stewardship.
 
----
-
 ## 5. Applying Loss & Scope Accounting in Carbon ESG
 
 When documenting corporate electricity consumption, Open Access renewable procurement, or T&D loss adjustments for **SEBI BRSR** or **GRI 302 / 305** disclosures:
@@ -121,8 +111,6 @@ When documenting corporate electricity consumption, Open Access renewable procur
 1. **Separate Location-Based and Market-Based Scope 2:** Use verified national grid factors (CEA Baseline Database) for location-based totals, and retain executed PPAs/RECs net of statutory transmission and wheeling losses for market-based reporting inside the **[Carbon ESG Online Calculator](https://carbonesg.online/calculator/)**.
 2. **Track T&D Loss Deductions Transparently:** Record both gross contracted renewable generation and net credited units after InSTS transmission and HT wheeling deductions inside **[Carbon Engine](https://carbonesg.online/products/carbon-engine)** using utility open-access settlement bills.
 3. **Avoid Overstating Gross Savings:** Always reconcile net meter displacement across Time-of-Day slots before locking annual BRSR sustainability dashboards.
-
----
 
 ## References
 

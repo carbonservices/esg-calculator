@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="A Warming Baseline and the Energy Turnaround Required">
+  <defs>
+    <style>
+      text { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="960" height="460" rx="16" fill="#fcfbf7" stroke="#cfd6c3" stroke-width="1.5"/>
+  <text x="40" y="42" font-size="21" font-weight="700" fill="#1f261c">A Warming Baseline and the Energy Turnaround Required</text>
+  <text x="40" y="65" font-size="13" fill="#596453">Each major El Nino now starts from a warmer planet, leaving less room for fossil fuels by 2035 and 2050</text>
+  <line x1="40" y1="80" x2="920" y2="80" stroke="#e4e6db" stroke-width="1.5"/>
+  <rect x="40" y="102" width="415" height="295" rx="12" fill="#f3efe4" stroke="#cfd6c3" stroke-width="1"/>
+  <text x="58" y="128" font-size="14" font-weight="700" fill="#1f261c">Global Heat During Past El Nino Years</text>
+  <text x="58" y="146" font-size="11.5" fill="#596453">Annual average global temperature (degrees Celsius)</text>
+  <rect x="84" y="299.3" width="54" height="42.7" rx="6" fill="#6f865d"/>
+  <text x="111" y="291.3" text-anchor="middle" font-size="13" font-weight="700" fill="#1f261c">14.2 C</text>
+  <text x="111" y="362" text-anchor="middle" font-size="12" font-weight="600" fill="#596453">1983</text>
+  <rect x="176" y="278.0" width="54" height="64.0" rx="6" fill="#c98520"/>
+  <text x="203" y="270.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1f261c">14.4 C</text>
+  <text x="203" y="362" text-anchor="middle" font-size="12" font-weight="600" fill="#596453">1998</text>
+  <rect x="268" y="235.3" width="54" height="106.7" rx="6" fill="#d9541e"/>
+  <text x="295" y="227.3" text-anchor="middle" font-size="13" font-weight="700" fill="#1f261c">14.8 C</text>
+  <text x="295" y="362" text-anchor="middle" font-size="12" font-weight="600" fill="#596453">2016</text>
+  <rect x="360" y="203.3" width="54" height="138.7" rx="6" fill="#b43918"/>
+  <text x="387" y="195.3" text-anchor="middle" font-size="13" font-weight="700" fill="#1f261c">15.1 C</text>
+  <text x="387" y="362" text-anchor="middle" font-size="12" font-weight="600" fill="#596453">2023/24</text>
+  <line x1="65" y1="342" x2="435" y2="342" stroke="#cfd6c3" stroke-width="1.5"/>
+  <text x="58" y="384" font-size="11" fill="#d9541e" font-weight="600">Jan-Sep 2026 anomaly: ~1.47 C above pre-industrial (1850-1900).</text>
+  <rect x="475" y="102" width="445" height="295" rx="12" fill="#f3efe4" stroke="#cfd6c3" stroke-width="1"/>
+  <text x="495" y="128" font-size="14" font-weight="700" fill="#1f261c">Fossil-Fuel Cuts for Lowest 1.5 C Overshoot</text>
+  <text x="495" y="146" font-size="11.5" fill="#596453">Required drop in global energy supply vs. 2025 baseline (%)</text>
+  <text x="495" y="192" font-size="12" font-weight="700" fill="#1f261c">Coal (179 EJ)</text>
+  <rect x="615" y="178" width="137.5" height="16" rx="4" fill="#c98520"/>
+  <text x="758.5" y="190" font-size="11" font-weight="700" fill="#1f261c">-55%</text>
+  <rect x="615" y="198" width="225.0" height="16" rx="4" fill="#1f6f82"/>
+  <text x="846.0" y="210" font-size="11" font-weight="700" fill="#1f261c">-90%</text>
+  <text x="495" y="246" font-size="12" font-weight="700" fill="#1f261c">Oil (194 EJ)</text>
+  <rect x="615" y="232" width="37.5" height="16" rx="4" fill="#c98520"/>
+  <text x="658.5" y="244" font-size="11" font-weight="700" fill="#1f261c">-15%</text>
+  <rect x="615" y="252" width="162.5" height="16" rx="4" fill="#1f6f82"/>
+  <text x="783.5" y="264" font-size="11" font-weight="700" fill="#1f261c">-65%</text>
+  <text x="495" y="300" font-size="12" font-weight="700" fill="#1f261c">Gas (149 EJ)</text>
+  <rect x="615" y="286" width="12.5" height="16" rx="4" fill="#c98520"/>
+  <text x="633.5" y="298" font-size="11" font-weight="700" fill="#1f261c">-5%</text>
+  <rect x="615" y="306" width="187.5" height="16" rx="4" fill="#1f6f82"/>
+  <text x="808.5" y="318" font-size="11" font-weight="700" fill="#1f261c">-75%</text>
+  <rect x="615" y="344" width="12" height="12" rx="2" fill="#c98520"/>
+  <text x="632" y="354" font-size="11" fill="#596453">By 2035</text>
+  <rect x="695" y="344" width="12" height="12" rx="2" fill="#1f6f82"/>
+  <text x="712" y="354" font-size="11" fill="#596453">By 2050</text>
+  <rect x="495" y="364" width="405" height="24" rx="6" fill="#e1edf0"/>
+  <text x="697" y="380" text-anchor="middle" font-size="11" font-weight="700" fill="#0f2932">Solar + Wind generation needed: 3x (2030) | 5.5x (2035) | 10x (2050)</text>
+  <line x1="40" y1="418" x2="920" y2="418" stroke="#e4e6db" stroke-width="1"/>
+  <text x="40" y="441" font-size="11" fill="#596453">Data: BCG Executive Insights COP31 (Nov 2026) for El Nino temperatures; WMO COP31 update; UNEP Emissions Gap Report 2026 Fig ES.6 for energy changes.</text>
+</svg>

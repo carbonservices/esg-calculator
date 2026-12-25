@@ -1,0 +1,72 @@
+.katex { font-size: 1.08em; color: #1f261c; }
+html.dark .katex { color: #f1f5f9; }
+.katex-display { margin: 0.5em 0; overflow-x: auto; overflow-y: hidden; }
+.katex-display > .katex { text-align: center; white-space: nowrap; color: #1f261c; }
+html.dark .katex-display > .katex { color: #f8fafc; }
+
+/* Shared nature-led editorial system */
+:root {
+    --in-oklab: ;
+    --ed-base: #f7f5ef;
+    --ed-band: #efece2;
+    --ed-scrim-strong: rgba(247, 245, 239, 0.96);
+    --ed-scrim-mid: rgba(247, 245, 239, 0.80);
+    --ed-scrim-soft: rgba(247, 245, 239, 0.20);
+    --ed-contour: rgba(78, 95, 62, 0.16);
+}
+html.dark {
+    --ed-base: #09181e;
+    --ed-band: #0b1e25;
+    --ed-scrim-strong: rgba(9, 24, 30, 0.96);
+    --ed-scrim-mid: rgba(9, 24, 30, 0.82);
+    --ed-scrim-soft: rgba(9, 24, 30, 0.44);
+    --ed-contour: rgba(95, 174, 190, 0.14);
+}
+@supports (background: linear-gradient(in oklab, white, black)) {
+    :root { --in-oklab: in oklab; }
+}
+.editorial-serif {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+    text-wrap: balance;
+}
+.editorial-h1 {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+    font-size: clamp(1.95rem, 1.35rem + 2vw, 3rem);
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    font-weight: 400;
+    text-wrap: balance;
+}
+.editorial-h2 {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2.15rem);
+    line-height: 1.24;
+    letter-spacing: -0.01em;
+    font-weight: 400;
+    text-wrap: balance;
+}
+.editorial-prose {
+    line-height: 1.65;
+    text-wrap: pretty;
+    max-width: 62ch;
+}
+.editorial-hero-scrim {
+    background:
+        linear-gradient(to right var(--in-oklab), var(--ed-scrim-strong) 0%, var(--ed-scrim-mid) 52%, var(--ed-scrim-soft) 100%),
+        linear-gradient(to top var(--in-oklab), var(--ed-base) 0%, transparent 26%);
+}
+#blog-article-content h2,
+#blog-article-content h3 {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+}
+#cookie-prefs-dialog::backdrop {
+    background-color: rgba(9, 24, 30, 0.55);
+}
+#cookie-prefs-dialog {
+    margin: auto;
+    padding: 0;
+    max-width: 32rem;
+    width: calc(100% - 2rem);
+}

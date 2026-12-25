@@ -6,6 +6,7 @@
   "main": "server.js",
   "scripts": {
     "build": "node scripts/build.js",
+    "indexnow": "node scripts/submit-indexnow.js",
     "start": "node server.js",
     "dev": "node server.js",
     "test": "npm --prefix tests test",

@@ -16,16 +16,14 @@ function renderContactPage() {
     ];
 
     const content = `
-    <!-- Header -->
-    <section class="py-14 border-b border-[#9caf88]/45 dark:border-[#1c4452] bg-gradient-to-b from-[#9caf88]/25 via-[#f7f5ef] to-[#f7f5ef] dark:from-[#0d2229] dark:via-[#09181e] dark:to-[#09181e] transition-colors">
+    <!-- Editorial Header -->
+    <section class="py-14 border-b border-[#9caf88]/40 dark:border-[#1c4452] bg-[#efece2]/65 dark:bg-[#0b1e25]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl space-y-4">
-                <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#9caf88]/25 text-[#37462c] border border-[#9caf88]/60 dark:bg-[#5FAEBE]/15 dark:text-[#5FAEBE] dark:border-[#5FAEBE]/30 inline-flex items-center gap-1.5">
-                    <i class="fa-solid fa-calendar-check text-[#d9541e] dark:text-[#5FAEBE]"></i> Click-Through Meeting Scheduler
-                </span>
-                <h1 class="text-4xl font-extrabold text-[#1f261c] dark:text-white tracking-tight">Schedule a Meeting with Carbon Services</h1>
-                <p class="text-[#4a5445] dark:text-slate-300 text-base leading-relaxed">
-                    Select a topic of interest below, choose a date and time slot on the calendar, review your details and agenda, and add the session to your calendar in one click. We welcome ESG consulting, software walkthrough, and custom setup conversations.
+            <div class="max-w-2xl space-y-4">
+                <p class="text-xs font-medium tracking-wide text-[#4e5f3e] dark:text-[#7bc0cd]">Meeting scheduler</p>
+                <h1 class="editorial-h1 text-[#1e271c] dark:text-[#f4f3ee]">Schedule a meeting with Carbon Services</h1>
+                <p class="editorial-prose text-[#384233] dark:text-slate-300 text-base">
+                    Choose a topic below, pick a date and time on the calendar, review your agenda, and add the session to your calendar in one click. We welcome ESG consulting, software walkthrough, and custom setup conversations.
                 </p>
             </div>
         </div>
@@ -35,10 +33,10 @@ function renderContactPage() {
     <section class="pt-12 pb-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
             <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-[#d9541e] dark:text-[#f97316]">Step 1</span>
-                <h2 class="text-2xl font-bold text-[#1f261c] dark:text-white">What would you like to discuss?</h2>
+                <p class="text-xs font-medium tracking-wide text-[#4e5f3e] dark:text-[#7bc0cd]">Step 1 of 3</p>
+                <h2 class="editorial-serif text-2xl text-[#1e271c] dark:text-white">What would you like to discuss?</h2>
             </div>
-            <span class="text-xs text-[#646f5e] dark:text-slate-400">Selecting an option pre-fills your meeting agenda below</span>
+            <span class="text-xs text-[#596453] dark:text-slate-400">Selecting an option pre-fills your meeting agenda below</span>
         </div>
 
         <div id="topic-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -116,8 +114,8 @@ function renderContactPage() {
             <div class="lg:col-span-6 rounded-2xl border border-[#9caf88]/50 dark:border-[#1c4452] bg-[#fcfbf7] dark:bg-[#0f2932] p-6 sm:p-7 shadow-sm space-y-6">
                 <div class="flex items-center justify-between">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-[#d9541e] dark:text-[#f97316]">Step 2</span>
-                        <h2 class="text-xl font-bold text-[#1f261c] dark:text-white">Pick a Date &amp; Time</h2>
+                        <p class="text-xs font-medium tracking-wide text-[#4e5f3e] dark:text-[#7bc0cd]">Step 2 of 3</p>
+                        <h2 class="editorial-serif text-xl text-[#1e271c] dark:text-white">Pick a date and time</h2>
                     </div>
                     <div class="flex items-center gap-2">
                         <button type="button" id="cal-prev" aria-label="Previous month" class="w-8 h-8 rounded-lg border border-[#9caf88]/50 dark:border-[#1c4452] bg-[#f7f5ef] dark:bg-[#09181e] text-[#283124] dark:text-slate-200 hover:border-[#d9541e] dark:hover:border-[#5FAEBE] disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-colors">
@@ -160,8 +158,8 @@ function renderContactPage() {
             <!-- Step 3: Short Details, Agenda & One-Click Scheduling -->
             <div class="lg:col-span-6 rounded-2xl border border-[#9caf88]/50 dark:border-[#1c4452] bg-[#fcfbf7] dark:bg-[#0f2932] p-6 sm:p-7 shadow-sm space-y-5">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-[#d9541e] dark:text-[#f97316]">Step 3</span>
-                    <h2 class="text-xl font-bold text-[#1f261c] dark:text-white">Your Details &amp; Agenda</h2>
+                    <p class="text-xs font-medium tracking-wide text-[#4e5f3e] dark:text-[#7bc0cd]">Step 3 of 3</p>
+                    <h2 class="editorial-serif text-xl text-[#1e271c] dark:text-white">Your details and agenda</h2>
                 </div>
 
                 <!-- Selected Summary Pill -->

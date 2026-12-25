@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 505" width="960" height="505" role="img" aria-label="India&#x27;s Emissions Profile and the Road to Net Zero 2070">
+  <defs>
+    <style>
+      text { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="960" height="505" rx="16" fill="#fcfbf7" stroke="#cfd6c3" stroke-width="1.5"/>
+  <text x="40" y="42" font-size="21" font-weight="700" fill="#1f261c">India&#x27;s Emissions Profile and the Road to Net Zero 2070</text>
+  <text x="40" y="65" font-size="13" fill="#596453">Electricity, transport, and storage carry the largest share of India&#x27;s transition investment over the next four decades</text>
+  <line x1="40" y1="80" x2="920" y2="80" stroke="#e4e6db" stroke-width="1.5"/>
+  <rect x="40" y="98" width="350" height="346" rx="12" fill="#f3efe4" stroke="#cfd6c3" stroke-width="1"/>
+  <text x="58" y="124" font-size="14" font-weight="700" fill="#1f261c">Where India&#39;s Emissions Come From</text>
+  <text x="58" y="142" font-size="11.5" fill="#596453">Share excl. forests &amp; land use (range, %)</text>
+  <text x="58" y="184" font-size="12" font-weight="700" fill="#1f261c">Power generation</text>
+  <text x="368" y="184" text-anchor="end" font-size="11.5" font-weight="700" fill="#d9541e">40-41%</text>
+  <rect x="58" y="192" width="310" height="14" rx="4" fill="#e4e6db"/>
+  <rect x="58" y="192" width="279.0" height="14" rx="4" fill="#d9541e"/>
+  <text x="58" y="234" font-size="12" font-weight="700" fill="#1f261c">Others (buildings, etc.)</text>
+  <text x="368" y="234" text-anchor="end" font-size="11.5" font-weight="700" fill="#64748b">21-22%</text>
+  <rect x="58" y="242" width="310" height="14" rx="4" fill="#e4e6db"/>
+  <rect x="58" y="242" width="148.1" height="14" rx="4" fill="#64748b"/>
+  <text x="58" y="284" font-size="12" font-weight="700" fill="#1f261c">Agriculture (methane)</text>
+  <text x="368" y="284" text-anchor="end" font-size="11.5" font-weight="700" fill="#6f865d">14-15%</text>
+  <rect x="58" y="292" width="310" height="14" rx="4" fill="#e4e6db"/>
+  <rect x="58" y="292" width="99.9" height="14" rx="4" fill="#6f865d"/>
+  <text x="58" y="334" font-size="12" font-weight="700" fill="#1f261c">Transport</text>
+  <text x="368" y="334" text-anchor="end" font-size="11.5" font-weight="700" fill="#1f6f82">10-12%</text>
+  <rect x="58" y="342" width="310" height="14" rx="4" fill="#e4e6db"/>
+  <rect x="58" y="342" width="75.8" height="14" rx="4" fill="#1f6f82"/>
+  <text x="58" y="384" font-size="12" font-weight="700" fill="#1f261c">Manufacturing &amp; waste</text>
+  <text x="368" y="384" text-anchor="end" font-size="11.5" font-weight="700" fill="#c98520">10-12%</text>
+  <rect x="58" y="392" width="310" height="14" rx="4" fill="#e4e6db"/>
+  <rect x="58" y="392" width="75.8" height="14" rx="4" fill="#c98520"/>
+  <rect x="408" y="98" width="512" height="346" rx="12" fill="#f3efe4" stroke="#cfd6c3" stroke-width="1"/>
+  <text x="426" y="124" font-size="14" font-weight="700" fill="#1f261c">India&#39;s Investment Need to Net Zero 2070</text>
+  <text x="426" y="142" font-size="11.5" fill="#596453">Total USD 22-24 trillion (~USD 500B/yr vs. ~USD 135B/yr today)</text>
+  <text x="562" y="172" text-anchor="end" font-size="11" font-weight="600" fill="#1f261c">Grid storage</text>
+  <rect x="570" y="162" width="243.6" height="13" rx="3" fill="#1f6f82"/>
+  <text x="820.6" y="172" font-size="10.2" font-weight="700" fill="#1f261c">USD 4.7-4.85T</text>
+  <text x="562" y="197" text-anchor="end" font-size="11" font-weight="600" fill="#1f261c">Transport &amp; EVs</text>
+  <rect x="570" y="187" width="218.1" height="13" rx="3" fill="#5faebe"/>
+  <text x="795.1" y="197" font-size="10.2" font-weight="700" fill="#1f261c">USD 4.2-4.35T</text>
+  <text x="562" y="222" text-anchor="end" font-size="11" font-weight="600" fill="#1f261c">Power lines (T&amp;D)</text>
+  <rect x="570" y="212" width="186.0" height="13" rx="3" fill="#1f6f82"/>
+  <text x="763.0" y="222" font-size="10.2" font-weight="700" fill="#1f261c">USD 3.6-3.7T</text>
+  <text x="562" y="247" text-anchor="end" font-size="11" font-weight="600" fill="#1f261c">Utility solar &amp; wind</text>
+  <rect x="570" y="237" width="155.4" height="13" rx="3" fill="#6f865d"/>
+  <text x="732.4" y="247" font-size="10.2" font-weight="700" fill="#1f261c">USD 3.0-3.1T</text>
+  <text x="562" y="272" text-anchor="end" font-size="11" font-weight="600" fill="#1f261c">Industry &amp; captive</text>
+  <rect x="570" y="262" width="128.9" height="13" rx="3" fill="#d9541e"/>
+  <text x="705.9" y="272" font-size="10.2" font-weight="700" fill="#1f261c">USD 2.45-2.6T</text>
+  <text x="562" y="297" text-anchor="end" font-size="11" font-weight="600" fill="#1f261c">Green hydrogen</text>
+  <rect x="570" y="287" width="113.6" height="13" rx="3" fill="#465839"/>
+  <text x="690.6" y="297" font-size="10.2" font-weight="700" fill="#1f261c">USD 2.2-2.25T</text>
+  <text x="562" y="322" text-anchor="end" font-size="11" font-weight="600" fill="#1f261c">Carbon capture (CCUS)</text>
+  <rect x="570" y="312" width="65.2" height="13" rx="3" fill="#c98520"/>
+  <text x="642.2" y="322" font-size="10.2" font-weight="700" fill="#1f261c">USD 1.25-1.3T</text>
+  <text x="562" y="347" text-anchor="end" font-size="11" font-weight="600" fill="#1f261c">Agriculture</text>
+  <rect x="570" y="337" width="35.7" height="13" rx="3" fill="#6f865d"/>
+  <text x="612.7" y="347" font-size="10.2" font-weight="700" fill="#1f261c">USD 0.6-0.8T</text>
+  <text x="562" y="372" text-anchor="end" font-size="11" font-weight="600" fill="#1f261c">Waste &amp; recycling</text>
+  <rect x="570" y="362" width="20.4" height="13" rx="3" fill="#64748b"/>
+  <text x="597.4" y="372" font-size="10.2" font-weight="700" fill="#1f261c">USD 0.3-0.5T</text>
+  <text x="562" y="397" text-anchor="end" font-size="11" font-weight="600" fill="#1f261c">Nuclear power</text>
+  <rect x="570" y="387" width="17.8" height="13" rx="3" fill="#0f2932"/>
+  <text x="594.8" y="397" font-size="10.2" font-weight="700" fill="#1f261c">USD 0.3-0.4T</text>
+  <text x="562" y="422" text-anchor="end" font-size="11" font-weight="600" fill="#1f261c">Offshore wind</text>
+  <rect x="570" y="412" width="6.0" height="13" rx="3" fill="#5faebe"/>
+  <text x="583.0" y="422" font-size="10.2" font-weight="700" fill="#1f261c">USD 0.05-0.15T</text>
+  <line x1="40" y1="463" x2="920" y2="463" stroke="#e4e6db" stroke-width="1"/>
+  <text x="40" y="486" font-size="11" fill="#596453">Data: BCG and IVCA, India&#x27;s Climate &amp; Sustainability Moment (Nov 2026), pp. 19 and 21, drawing on MoEFCC BTR-1 (2024) and NITI Aayog.</text>
+</svg>

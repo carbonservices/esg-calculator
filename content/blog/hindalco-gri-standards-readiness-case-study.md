@@ -23,8 +23,6 @@ In this case study, we turn **Hindalco Industries Limited's FY 2024-25 Integrate
 >
 > *Note: This desk review uses publicly available evidence from Hindalco's official Integrated Annual Report. It is an internal planning and audit review exercise, not an official certification or assurance opinion issued by GRI.*
 
----
-
 ## 1. How to Load the Case into the Calculator
 
 1. Open the **[Carbon ESG Calculator](/calculator)** and choose **Go to workspace**.
@@ -33,8 +31,6 @@ In this case study, we turn **Hindalco Industries Limited's FY 2024-25 Integrate
 4. The calculator activates a separate workspace named **Hindalco FY 2024-25 GRI Assessment** (reporting year **2025**).
 5. Walk through **Overview**, **Reporting Setup**, **Material Topics**, **Metrics**, **Disclosures**, and **Content Index**.
 6. Select **Run Validation** on the Overview screen to inspect the active compliance actions.
-
----
 
 ## 2. What the Case Study Workspace Contains
 
@@ -48,8 +44,6 @@ The JSON file loads a structured population of **141 scored disclosure rows**:
 | **Economic Topic Standards** | 17 | Economic value distributed, anti-corruption, tax transparency (GRI 207) |
 | **Social Topic Standards** | 36 | Safety (GRI 403), labor relations, training, diversity, human rights |
 | **Total Scored Denominator** | **141** | The complete base population of the internal readiness model |
-
----
 
 ## 3. The 9 Hard GRI 1 Compliance Gates
 
@@ -66,8 +60,6 @@ The 9 hard gates evaluated in the workspace:
 7. **Gate 7:** Publish a complete GRI Content Index with accurate page links and sector mappings.
 8. **Gate 8:** Formalize the exact Statement of Use with authorized sign-off.
 9. **Gate 9:** Notify the Global Reporting Initiative (GRI) and archive evidence of notification.
-
----
 
 ## 4. Operational Metric Workspaces & Reconciliation Warnings
 
@@ -133,8 +125,6 @@ $$\text{Variance above current-year generation} = 14.584 - 13.365 = 1.219 \text{
 
 The calculator deliberately surfaces this variance: stored material represents legacy bauxite residue from previous financial years. A rigorous audit tool makes this stock-flow distinction visible.
 
----
-
 ## 5. How the 58.2 Readiness Score is Calculated
 
 For each of the 141 disclosure records $d$, readiness is determined by multiplying completeness ($C$) by evidence quality ($Q$):
@@ -162,16 +152,12 @@ $$\text{GRI Readiness Index (GRI-RI)} = \frac{\sum (W_d \times R_d)}{\sum W_d}$$
 
 $$\text{Final Index} = \frac{13,385.50}{229.85} = 58.2358 \approx 58.2$$
 
----
-
 ## 6. What the Validation Findings Reveal
 
 Running **Validation** in the calculator surfaces **1 metric warning** and **8 readiness actions**:
 * **GRI 207 (Tax Transparency):** Scored lowest (43.4%) because country-by-country operational tax reporting was omitted without a valid legal reason.
 * **GRI 14 (Mining Sector Standard):** The reconciliation between company-specific topics (M1–M21) and the newly effective GRI 14 standard remains unresolved.
 * **GRI Notification:** Verification of formal notification to GRI could not be confirmed from the published PDF.
-
----
 
 ## Conclusion & Recommendations
 

@@ -15,8 +15,6 @@ Accurate corporate carbon accounting is the cornerstone of statutory ESG reporti
 
 In this practical guide, we cover the exact mathematical formulas, India-specific emission factor sources, and standard validation rules needed to produce auditable carbon accounting figures.
 
----
-
 ## The Fundamental Greenhouse Gas Equation
 
 Across all scopes, greenhouse gas emissions are calculated using the basic formula:
@@ -27,8 +25,6 @@ Where:
 * **Activity Data:** The quantitative measure of an activity resulting in emissions (e.g., liters of diesel, standard cubic meters of natural gas, kilowatt-hours of grid electricity).
 * **Emission Factor:** The average emission rate of a given GHG relative to units of activity.
 * **Global Warming Potential (GWP):** The 100-year warming effect of a gas relative to CO2 (typically referenced from IPCC AR5 or AR6).
-
----
 
 ## 1. Scope 1: Direct Emissions Calculation
 
@@ -56,8 +52,6 @@ Scope 1 emissions encompass all direct greenhouse gas emissions from sources tha
   - R-134a: $1,430 \times \text{CO}_2$
   - R-410A: $2,088 \times \text{CO}_2$
 
----
-
 ## 2. Scope 2: Indirect Emissions from Purchased Energy
 
 Scope 2 accounts for greenhouse gas emissions from the generation of purchased electricity, steam, heating, and cooling consumed by the organization.
@@ -76,8 +70,6 @@ Reflects emissions from electricity that organizations have purposefully chosen:
 * Power Purchase Agreements (PPAs) with dedicated solar/wind plants: $0.00 \text{ t CO}_2 / \text{MWh}$ (if Energy Attribute Certificates / RECs are retained).
 * Renewable Energy Certificates (RECs) retired on registry.
 * Residual grid mix applied for uncontracted electricity.
-
----
 
 ## 3. Scope 3: Value Chain Emissions
 
@@ -102,8 +94,6 @@ Scope 3 includes all other indirect emissions throughout the reporting company's
 14. **Franchises:** Operations of independent franchisees.
 15. **Investments:** Financed emissions (crucial for banks, NBFCs, private equity).
 
----
-
 ## 4. Normalization & Intensity Metrics
 
 Raw tonnages of carbon emissions do not provide meaningful comparison across companies of different sizes. SEBI BRSR and GRI standards require **Intensity Ratios**:
@@ -111,8 +101,6 @@ Raw tonnages of carbon emissions do not provide meaningful comparison across com
 $$\text{Emissions Intensity} = \frac{\text{Scope 1} + \text{Scope 2 Emissions } (t\text{CO}_2\text{e})}{\text{Turnover in Rupee Crore (or Million USD)}}$$
 
 Physical intensity can also be calculated per unit of production (e.g., $t\text{CO}_2\text{e} / \text{tonne of crude steel}$).
-
----
 
 ## 5. Audit Traps & How to Avoid Them
 
@@ -122,8 +110,6 @@ When statutory assurance providers audit carbon figures, they look for common in
 2. **Double Counting Green Power:** Claiming zero Scope 2 emissions while selling the associated RECs to a third party.
 3. **Ignoring Biogenic CO2:** Biofuels and biomass must be reported separately from fossil fuel combustion.
 4. **Omitting Fugitive Leaks:** Failure to track periodic HVAC top-ups and refrigerant servicing records.
-
----
 
 ## Fast-Track Your Calculations
 
